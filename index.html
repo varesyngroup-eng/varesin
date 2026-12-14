@@ -48,6 +48,7 @@
 }
 /* ====== BASE ====== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html.big{font-size:115%}
@@ -129,15 +130,6 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible}
 .hero-next{margin-top:24px;font-size:.95rem;color:var(--cream);border:1px dashed var(--line-gold);display:inline-block;padding:10px 22px;border-radius:var(--radius-pill);background:rgba(217,175,92,.06)}
 .hero-next strong{color:var(--gold-2)}
 @media (max-width:600px){.hero-stats{gap:22px}.hero-stats strong{font-size:1.5rem}}
-/* ====== MARQUEE ====== */
-.marquee{border-block:1px solid var(--line-gold);background:linear-gradient(90deg,rgba(217,175,92,.06),rgba(79,195,207,.05));overflow:hidden;padding:12px 0}
-.marquee-track{display:flex;width:max-content;animation:marq 38s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-group{display:flex;white-space:nowrap}
-.marquee-group span{color:var(--gold-2);font-weight:600;font-size:.95rem;padding-inline:26px;position:relative}
-.marquee-group span::after{content:'◆';color:var(--teal);font-size:.6rem;position:absolute;inset-inline-end:-4px;top:50%;transform:translateY(-50%);opacity:.7}
-@keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
-@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 /* ====== SECTIONS ====== */
 .sec{padding:clamp(70px,9vw,110px) 0;position:relative}
 .sec-alt{background:linear-gradient(180deg,transparent,rgba(8,48,62,.55),transparent)}
@@ -270,8 +262,8 @@ body.menu-open .mobile-menu{opacity:1;visibility:visible}
 .social:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .social svg{width:20px;height:20px;flex:none}
 .social.tg{background:#229ED9}
-.social.rb{background:linear-gradient(135deg,#ef4444,#b91c1c)}
-.social.bl{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
+.social.rb{background:linear-gradient(135deg,#3b2a6d,#1e1440)}
+.social.bl{background:#189FA8}
 .avini{grid-column:1/-1;border-inline-start:3px solid var(--gold);background:rgba(217,175,92,.05);border-radius:var(--radius);padding:22px 26px}
 .avini p{font-size:1.05rem;line-height:2.1}
 .avini cite{display:block;margin-top:10px;color:var(--gold-2);font-style:normal;font-weight:700;font-size:.9rem}
@@ -387,18 +379,6 @@ html.kb-open .fab{opacity:0;pointer-events:none}
   </div>
 </section>
 
-<!-- ====== MARQUEE ====== -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <div class="marquee-group">
-      <span>چرا ساکتی؟؟</span><span>چرا حرف نمی‌زنی؟؟</span><span>برای حفظ جان خودت و بچه‌هاات بگو که خدای تو فرعونه!</span><span>یک سفر زنانه، پرهیجان و سرشار از غافلگیری</span><span>آماده باش!</span><span>به‌زودی…</span>
-    </div>
-    <div class="marquee-group">
-      <span>چرا ساکتی؟؟</span><span>چرا حرف نمی‌زنی؟؟</span><span>برای حفظ جان خودت و بچه‌هاات بگو که خدای تو فرعونه!</span><span>یک سفر زنانه، پرهیجان و سرشار از غافلگیری</span><span>آماده باش!</span><span>به‌زودی…</span>
-    </div>
-  </div>
-</div>
-
 <!-- ====== NAIRIKA ====== -->
 <section class="sec" id="nairika">
   <div class="container">
@@ -486,7 +466,6 @@ html.kb-open .fab{opacity:0;pointer-events:none}
       <a class="btn btn-ghost" href="https://nshn.ir/4b_bvo6xpxNhbO" target="_blank" rel="noopener noreferrer">مسیریابی روی نقشه (نشان)</a>
     </div>
     <p class="session-call reveal">📞 شماره‌ها جهت هماهنگی سانس‌ها و اطلاعات بیشتر:
-      <a href="tel:09036833467">۰۹۰۳۶۸۳۳۴۶۷</a> ·
       <a href="tel:09029999609">۰۹۰۲۹۹۹۹۶۰۹</a> ·
       <a href="tel:09035483522">۰۹۰۳۵۴۸۳۵۲۲</a>
     </p>
@@ -623,7 +602,6 @@ html.kb-open .fab{opacity:0;pointer-events:none}
           <span>
             <a href="tel:09035483522">۰۹۰۳۵۴۸۳۵۲۲</a>
             <a href="tel:09029999609">۰۹۰۲۹۹۹۹۶۰۹</a>
-            <a href="tel:09036833467">۰۹۰۳۶۸۳۳۴۶۷</a>
           </span>
         </div>
         <div class="contact-row"><span>هماهنگی مدارس</span><a href="tel:09127394925">۰۹۱۲۷۳۹۴۹۲۵</a></div>
@@ -636,11 +614,19 @@ html.kb-open .fab{opacity:0;pointer-events:none}
             تلگرام
           </a>
           <a class="social rb" href="https://rubika.ir/varesin" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h5a4.5 4.5 0 0 1 0 9H8zM8 4v16M12.5 13L18 20"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <defs><linearGradient id="rb-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9d6bff"/><stop offset=".55" stop-color="#c74fe0"/><stop offset="1" stop-color="#ff4fa0"/></linearGradient></defs>
+              <polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5" fill="url(#rb-g)"/>
+              <polygon points="12,3 19.8,7.5 12,12 4.2,7.5" fill="#ffffff" opacity=".38"/>
+              <polygon points="19.8,7.5 19.8,16.5 12,21 12,12" fill="#000000" opacity=".18"/>
+            </svg>
             روبیکا
           </a>
           <a class="social bl" href="https://ble.ir/5JaZrdyBZp" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="Tahoma">ب</text></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20.2C6.8 16.1 4.6 12.6 6.3 9.1c1.2-2.4 4-2.6 5.7-.9 1.7-1.7 4.5-1.5 5.7.9 1.7 3.5-.5 7-5.7 11.1z" fill="#ffffff"/>
+              <path d="M8.6 11.6l2.4 2.4 4.6-5.2" fill="none" stroke="#189FA8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             بله
           </a>
         </div>
@@ -652,7 +638,7 @@ html.kb-open .fab{opacity:0;pointer-events:none}
         <a class="btn btn-ghost" href="https://nshn.ir/4b_bvo6xpxNhbO" target="_blank" rel="noopener noreferrer">مسیریابی روی نقشه</a>
       </div>
       <blockquote class="avini reveal">
-        <p>«سایت هنرمند باید اهلِ درد باشد؛ و این درد نه‌تنها سرچشمه زیبایی و صفای هنری، بلکه معیار انسانیت است. آدمِ بی‌درد هنرمند نیست…»</p>
+        <p>«هنرمند باید اهلِ درد باشد؛ و این درد نه‌تنها سرچشمه زیبایی و صفای هنری، بلکه معیار انسانیت است. آدمِ بی‌درد هنرمند نیست…»</p>
         <cite>— شهید سید مرتضی آوینی</cite>
       </blockquote>
     </div>
@@ -930,8 +916,7 @@ rvForm.addEventListener('submit', function(e){
   fd.append('phone', phone);
   fd.append('seats', String(seats));
   fd.append('code', code);
-  fetch(CFG.FORM_ENDPOINT, { method:'POST', mode:'no-cors', body: fd }).catch(function(){ netOk = false; }).finally ?
-    fetch(CFG.FORM_ENDPOINT, { method:'POST', mode:'no-cors', body: fd }).catch(function(){ netOk = false; }).finally(finish) : finish();
+  fetch(CFG.FORM_ENDPOINT, { method:'POST', mode:'no-cors', body: fd }).catch(function(){ netOk = false; }).then(finish, finish);
   function finish(){
     if(cap[session] !== null){ cap[session] = Math.max(0, cap[session] - seats); updateCapUI(); }
     showTicket({ session: session, name: name, seats: seats, code: code, netOk: netOk });

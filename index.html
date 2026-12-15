@@ -153,6 +153,7 @@ h2.title{font-family:var(--f-head);font-weight:800;font-size:clamp(26px,4.5vw,40
 .scard{position:relative;display:flex;flex-direction:column;gap:4px;padding:var(--sp-4) var(--sp-5);border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);cursor:pointer;transition:.3s;min-height:44px}
 .scard input{position:absolute;opacity:0;pointer-events:none}
 .scard:hover{border-color:var(--line-2)}
+.scard:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:3px}
 .scard.selected{border-color:var(--gold);background:var(--card-2);box-shadow:inset 0 0 0 1px var(--gold)}
 .scard.full{opacity:.55;cursor:not-allowed}
 .sc-tag{color:var(--teal);font-size:.8rem;font-weight:700}
@@ -374,7 +375,7 @@ footer .f-brand{color:var(--gold);font-weight:800;margin-bottom:6px}
     <hr class="gold-line reveal">
     <div id="reserveLive">
       <p class="cd" id="countdown" aria-live="off"></p>
-      <p class="cap-status" id="capStatus" aria-live="polite">در حال دریافت ظرفیت از سرور…</p>
+      <p class="cap-status" id="capStatus" aria-live="off">در حال دریافت ظرفیت از سرور…</p>
 
       <form id="reserveForm" novalidate>
         <div class="session-cards" role="radiogroup" aria-label="انتخاب سانس اجرا">
@@ -596,9 +597,12 @@ var CFG = {
 /* ===================== HELPERS ===================== */
 function faNum(n){ return String(n).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function normPhone(v){
+function normDigits(v){
   var s = String(v||''), fa='۰۱۲۳۴۵۶۷۸۹';
-  s = s.replace(/[۰-۹]/g, function(d){ return fa.indexOf(d); }).replace(/\D/g,'');
+  return s.replace(/[۰-۹]/g, function(d){ return fa.indexOf(d); });
+}
+function normPhone(v){
+  var s = normDigits(v).replace(/\D/g,'');
   if (s.indexOf('98')===0 && s.length===12) s = '0'+s.substring(2);
   if (s.length===10 && s.charAt(0)==='9') s = '0'+s;
   return s;
@@ -661,20 +665,23 @@ if ('IntersectionObserver' in window){
 }
 
 /* ===================== MESSENGER ICON FALLBACKS ===================== */
+function msgFallback(im){
+  var alts = (im.getAttribute('data-alt-src')||'').split('|').filter(Boolean);
+  if (alts.length){
+    im.src = alts.shift();
+    im.setAttribute('data-alt-src', alts.join('|'));
+  } else {
+    var span = document.createElement('span');
+    span.className = 'msg-fallback ' + (im.getAttribute('data-fb')||'');
+    span.textContent = im.getAttribute('data-fb-text')||'';
+    span.setAttribute('aria-hidden','true');
+    im.replaceWith(span);
+  }
+}
 document.querySelectorAll('img[data-alt-src]').forEach(function(im){
-  im.addEventListener('error', function(){
-    var alts = (im.getAttribute('data-alt-src')||'').split('|').filter(Boolean);
-    if (alts.length){
-      im.src = alts.shift();
-      im.setAttribute('data-alt-src', alts.join('|'));
-    } else {
-      var span = document.createElement('span');
-      span.className = 'msg-fallback ' + (im.getAttribute('data-fb')||'');
-      span.textContent = im.getAttribute('data-fb-text')||'';
-      span.setAttribute('aria-hidden','true');
-      im.replaceWith(span);
-    }
-  });
+  im.addEventListener('error', function(){ msgFallback(im); });
+  /* اگر تصویر قبل از اجرای JS خطا داده باشد */
+  if (im.complete && im.naturalWidth === 0) msgFallback(im);
 });
 
 /* ===================== COPY CARD ===================== */
@@ -712,7 +719,7 @@ updateCountdown();
 setInterval(updateCountdown, 30000);
 
 /* ===================== CAPACITY (LIVE) ===================== */
-var capCtl = null, lastCap = null, capRetried = false;
+var capCtl = null, capRetried = false;
 var capStatus = document.getElementById('capStatus');
 function fetchCap(){
   if (capCtl) capCtl.abort();
@@ -723,7 +730,7 @@ function fetchCap(){
     .then(function(d){
       clearTimeout(timer); capRetried = false;
       if (d && (typeof d.total === 'number' || typeof d.s28 === 'number')){
-        lastCap = d; renderCap(d);
+        renderCap(d);
         var t = new Date();
         capStatus.textContent = 'ظرفیت: لحظه‌ای پیش به‌روزرسانی شد (' + faNum(('0'+t.getHours()).slice(-2))+':'+faNum(('0'+t.getMinutes()).slice(-2)) + ')';
       }
@@ -756,9 +763,11 @@ function applyCard(s, rem, closed){
     capEl.textContent = faNum(rem) + ' صندلی باقی‌مانده';
   }
 }
+var fullLabelsSnapshot = [];
 function renderCap(d){
   var total = Number(d.total) || CFG.TOTAL_SEATS;
   var states = {};
+  fullLabelsSnapshot = [];
   ['s28','s29'].forEach(function(s){
     var closedLocal = isPast(s);
     var closedSrv = (d.closed && typeof d.closed[s] === 'boolean') ? d.closed[s] : false;
@@ -766,16 +775,13 @@ function renderCap(d){
     var rem = (typeof d[s] === 'number') ? Math.max(0, total - d[s]) : null;
     states[s] = { rem: rem, closed: closed };
     applyCard(s, rem, closed);
+    if (rem === 0 && !closed) fullLabelsSnapshot.push(CFG.SESSIONS[s].label);
   });
   /* لیست انتظار */
-  var fullLabels = [];
-  ['s28','s29'].forEach(function(s){
-    if (states[s].rem === 0 && !states[s].closed) fullLabels.push(CFG.SESSIONS[s].label);
-  });
   var wl = document.getElementById('waitlist');
-  if (fullLabels.length){
+  if (fullLabelsSnapshot.length){
     wl.hidden = false;
-    document.getElementById('wlText').innerHTML = 'ظرفیت سانس <b>' + esc(fullLabels.join('، ')) + '</b> تکمیل شده است. اگر مایل باشید، نام و شمارهٔ تماس‌تان را در لیست انتظار بنویسید تا در صورت کنسل شدن رزروها، به شما خبر بدهیم.';
+    document.getElementById('wlText').innerHTML = 'ظرفیت سانس <b>' + esc(fullLabelsSnapshot.join('، ')) + '</b> تکمیل شده است. اگر مایل باشید، نام و شمارهٔ تماس‌تان را در لیست انتظار بنویسید تا در صورت کنسل شدن رزروها، به شما خبر بدهیم.';
   } else {
     wl.hidden = true;
   }
@@ -800,10 +806,10 @@ document.querySelectorAll('.scard input').forEach(function(inp){
 /* ===================== SEATS STEPPER ===================== */
 var seatsEl = document.getElementById('seats');
 document.getElementById('seatMinus').addEventListener('click', function(){
-  seatsEl.value = Math.max(1, (parseInt(seatsEl.value,10)||1) - 1);
+  seatsEl.value = Math.max(1, (parseInt(normDigits(seatsEl.value),10)||1) - 1);
 });
 document.getElementById('seatPlus').addEventListener('click', function(){
-  seatsEl.value = Math.min(CFG.MAX_PER_REQUEST, (parseInt(seatsEl.value,10)||1) + 1);
+  seatsEl.value = Math.min(CFG.MAX_PER_REQUEST, (parseInt(normDigits(seatsEl.value),10)||1) + 1);
 });
 
 /* ===================== RESERVATION LOOP ===================== */
@@ -814,7 +820,6 @@ var hpEl = document.getElementById('hp');
 var submitBtn = document.getElementById('submitBtn');
 var result = document.getElementById('result');
 var submitting = false;
-var lastReservation = null;
 
 function showError(html){
   result.innerHTML = '<div class="res err" role="alert">' + html + '</div>';
@@ -879,7 +884,7 @@ function downloadReceipt(d){
     'نام: ' + d.name,
     'شماره موبایل: ' + d.phone,
     'سانس: ' + m.label + ' — ساعت ۱۵:۰۰',
-    'تعداد صندلی: ' + d.seats,
+    'تعداد صندلی: ' + faNum(d.seats),
     'کد پیگیری: ' + d.code,
     'محل: تالار شهر پردیس (پردیس، فاز ۲، میدان امام خمینی، بلوار خلیج فارس شمالی، بوستان مشاهیر)',
     'تاریخ ثبت: ' + new Date().toLocaleString('fa-IR'),
@@ -899,7 +904,7 @@ rForm.addEventListener('submit', function(ev){
   var name = rName.value.trim();
   var phone = normPhone(rPhone.value);
   var sel = document.querySelector('input[name="session"]:checked');
-  var seats = parseInt(seatsEl.value, 10);
+  var seats = parseInt(normDigits(seatsEl.value), 10) || 0;
 
   if (name.length < 3){ showError('لطفاً نام و نام خانوادگی را کامل وارد کنید (حداقل ۳ حرف).'); rName.focus(); return; }
   if (!/^09\d{9}$/.test(phone)){ showError('شمارهٔ موبایل معتبر نیست؛ باید با ۰۹ شروع شود و ۱۱ رقم باشد.'); rPhone.focus(); return; }
@@ -923,8 +928,9 @@ rForm.addEventListener('submit', function(ev){
   .then(function(r){ return r.json(); })
   .then(function(res){
     if (res && res.ok && res.code){
-      lastReservation = { name:name, phone:phone, session:sel.value, seats:seats, code:res.code };
-      renderTicket(lastReservation);
+      renderTicket({ name:name, phone:phone, session:sel.value, seats:seats, code:res.code });
+      rForm.reset();
+      document.querySelectorAll('.scard').forEach(function(c){ c.classList.remove('selected'); });
       fetchCap();
     } else {
       var reason = res && res.reason ? res.reason : 'error';
@@ -939,6 +945,8 @@ rForm.addEventListener('submit', function(ev){
       } else if (reason === 'closed'){
         showError('زمان رزرو این سانس به پایان رسیده است.');
         fetchCap();
+      } else if (reason === 'nosheet'){
+        showError('خطای پیکربندی سرور؛ لطفاً با ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.');
       } else if (reason === 'name'){
         showError('نام واردشده معتبر نیست؛ حداقل ۳ حرف وارد کنید.');
       } else if (reason === 'phone'){
@@ -966,6 +974,7 @@ rForm.addEventListener('submit', function(ev){
 document.getElementById('wlForm').addEventListener('submit', function(ev){
   ev.preventDefault();
   var msg = document.getElementById('wlMsg');
+  var form = this;
   var name = document.getElementById('wlName').value.trim();
   var phone = normPhone(document.getElementById('wlPhone').value);
   if (name.length < 3 || !/^09\d{9}$/.test(phone)){
@@ -986,28 +995,17 @@ document.getElementById('wlForm').addEventListener('submit', function(ev){
       if (res && res.ok){
         msg.className = 'form-msg ok';
         msg.textContent = 'ثبت شد ✓ در صورت باز شدن ظرفیت، با شما تماس می‌گیریم.';
-        this.reset && this.reset();
+        form.reset();
       } else {
         msg.className = 'form-msg err';
         msg.textContent = 'ثبت ناموفق بود؛ لطفاً با ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.';
       }
-    }.bind(this))
+    })
     .catch(function(){
       msg.className = 'form-msg err';
       msg.textContent = 'ارتباط برقرار نشد؛ لطفاً با ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.';
     });
 });
-var fullLabelsSnapshot = [];
-var _origRenderCap = renderCap;
-renderCap = function(d){
-  _origRenderCap(d);
-  fullLabelsSnapshot = [];
-  ['s28','s29'].forEach(function(s){
-    if (!isPast(s) && typeof d[s] === 'number' && (Number(d.total)||CFG.TOTAL_SEATS) - d[s] <= 0){
-      fullLabelsSnapshot.push(CFG.SESSIONS[s].label);
-    }
-  });
-};
 
 /* ===================== LOOKUP CODE ===================== */
 document.getElementById('lookupForm').addEventListener('submit', function(ev){

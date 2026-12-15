@@ -52,7 +52,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
 :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;top:-48px;inset-inline-start:16px;z-index:200;background:var(--gold);color:#1F1403;padding:10px 16px;border-radius:var(--radius-sm);font-weight:700;transition:top .2s}
 .skip:focus{top:12px}
-section[id],div[id]{scroll-margin-top:96px}
+section[id],div[id],figure[id]{scroll-margin-top:96px}
 .wrap{max-width:1120px;margin-inline:auto;padding-inline:var(--sp-5)}
 .section{padding-block:var(--sp-8)}
 @media(max-width:640px){ .section{padding-block:var(--sp-7)} }
@@ -388,25 +388,25 @@ footer .mark{color:var(--gold);font-weight:700;margin-top:8px}
             <p><b style="color:var(--gold)">بازیگران:</b> ثنا تفقدرضایی، ناهید جوانمرد، معصومه ذوقی، تارا صالحی، فاطمه معتمد، فاطمه‌زهرا نبهانی، نرگس سادات نقوی</p>
           </div>
         </div>
-        <figure class="teaser reveal" id="teaser">
-          <video id="teaser-video" controls preload="metadata" playsinline poster="poster-nairika.jpg" aria-label="تیزر رسمی نمایش نائیریکا">
-            <source src="nairika-teaser.mp4" type="video/mp4">
-            مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند؛ تیزر را می‌توانید در کانال تلگرام گروه ببینید.
-          </video>
-          <figcaption>تیزر رسمی نائیریکا — «یک سفر زنانه، پرهیجان و سرشار از غافلگیری»</figcaption>
-        </figure>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ====== گالری نائیریکا ====== -->
+<!-- ====== تیزر و گالری نائیریکا ====== -->
 <section class="section" id="gallery">
   <div class="wrap">
-    <p class="eyebrow">پشت صحنهٔ نائیریکا</p>
-    <h2 class="title">گالری نائیریکا</h2>
+    <p class="eyebrow">تیزر و پشت صحنهٔ نائیریکا</p>
+    <h2 class="title">تیزر و گالری نائیریکا</h2>
     <hr class="gold-line">
-    <p class="sub">نماهایی از تمرین‌ها و اجراهای نمایش نائیریکا.</p>
+    <p class="sub">تیزر رسمی و نماهایی از تمرین‌ها و اجراهای نمایش نائیریکا.</p>
+    <figure class="teaser reveal" id="teaser">
+      <video id="teaser-video" controls preload="metadata" playsinline poster="poster-nairika.jpg" aria-label="تیزر رسمی نمایش نائیریکا">
+        <source src="nairika-teaser.mp4" type="video/mp4">
+        مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند؛ تیزر را می‌توانید در کانال تلگرام گروه ببینید.
+      </video>
+      <figcaption>تیزر رسمی نائیریکا — «یک سفر زنانه، پرهیجان و سرشار از غافلگیری»</figcaption>
+    </figure>
     <div class="gal-grid" id="gal-grid">
       <button class="shot reveal" type="button" aria-label="بزرگ‌نمایی تصویر ۱ از گالری نائیریکا"><img src="nairika-frame-1.jpg" alt="نمایی از تمرین و اجرای نمایش نائیریکا — تصویر ۱" loading="lazy" decoding="async"></button>
       <button class="shot reveal" type="button" aria-label="بزرگ‌نمایی تصویر ۲ از گالری نائیریکا"><img src="nairika-frame-2.jpg" alt="نمایی از تمرین و اجرای نمایش نائیریکا — تصویر ۲" loading="lazy" decoding="async"></button>
@@ -797,11 +797,11 @@ function initCapacity(){
   document.addEventListener("visibilitychange", () => { if (!document.hidden) loadCapacity(); });
 }
 
-/* ===================== TEASER POSTER (horizontal pick) ===================== */
+/* ===================== TEASER POSTER (first horizontal gallery frame) ===================== */
 function initPoster(){
   const v = $("#teaser-video");
   if (!v || !v.getAttribute("poster")) return;
-  const candidates = ["nairika-frame-9.jpg", "nairika-frame-12.jpg", "nairika-frame-13.jpg"];
+  const candidates = Array.from({ length: 13 }, (_, i) => "nairika-frame-" + (i + 1) + ".jpg");
   let done = false;
   candidates.forEach((f) => {
     const im = new Image();

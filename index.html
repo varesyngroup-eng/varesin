@@ -17,21 +17,23 @@
 <link rel="icon" type="image/png" href="logo-vilayat.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<!-- فونت‌ها: بدنه = وزیرمتن (CDN)، عنوان‌ها = لاله‌زار، آیه = امیری، نکته = نستعلیق -->
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&family=Lalezar&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ===================== TOKENS ===================== */
 :root{
   --bg:#052430; --bg-2:#08303E; --bg-3:#041C26;
   --card:#0B3543; --card-2:#0E3E4E;
-  --gold:#D9AF5C; --gold-2:#E5C078;
+  --gold:#D9AF5C; --gold-2:#E5C078; --gold-3:#F6E3A9; --gold-4:#B98F3E;
   --teal:#4FC3CF;
   --ink:#F4F1E8; --muted:#BFD3D6;
   --line:rgba(217,175,92,.25); --line-2:rgba(79,195,207,.28);
   --danger:#F0A3A3;
   --radius:18px; --radius-sm:12px; --pill:999px;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px;
-  --f-body:'Estedad','Vazirmatn',Tahoma,sans-serif;
-  --f-head:'Estedad','Vazirmatn',Tahoma,sans-serif;
+  --f-body:'Vazirmatn','Estedad',Tahoma,sans-serif;
+  --f-head:'Lalezar','Vazirmatn','Estedad',Tahoma,sans-serif;
   --f-ar:'Amiri',serif;
   --f-nast:'Noto Nastaliq Urdu','Amiri',serif;
 }
@@ -58,14 +60,16 @@ section[id],div[id],figure[id]{scroll-margin-top:96px}
 .section{padding-block:var(--sp-8)}
 @media(max-width:640px){ .section{padding-block:var(--sp-7)} }
 .eyebrow{color:var(--gold);font-weight:700;font-size:.9rem;margin-bottom:var(--sp-2)}
-h2.title{font-family:var(--f-head);font-weight:800;font-size:clamp(26px,4.5vw,40px);line-height:1.4;margin-bottom:var(--sp-3)}
-.sub{color:var(--muted);max-width:60ch}
+h2.title{font-family:var(--f-head);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.5;margin-bottom:var(--sp-3)}
+h3{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.6}
+.sub{color:var(--muted);max-width:62ch}
 .gold-line{width:72px;height:2px;background:linear-gradient(-90deg,var(--gold),transparent);margin-top:var(--sp-3);border:0}
 /* reveal (فقط با JS فعال می‌شود) */
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
   .js .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 /* ===================== AYAT TOPBAR ===================== */
 .ayat{background:var(--bg-3);border-bottom:1px solid var(--line);text-align:center;padding:14px var(--sp-5)}
@@ -78,7 +82,8 @@ h2.title{font-family:var(--f-head);font-weight:800;font-size:clamp(26px,4.5vw,40
 .brand img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(217,175,92,.45)) drop-shadow(0 0 14px rgba(79,195,207,.18))}
 .brand-txt{font-weight:800;font-size:1rem;white-space:nowrap}
 .brand-txt .note{font-family:var(--f-nast);font-weight:400;color:var(--gold);font-size:.78rem;line-height:2;white-space:nowrap}
-@media(max-width:480px){ .brand-txt .b-full{display:none} .brand-txt{font-size:.92rem} }
+.brand-txt .b-short{display:none}
+@media(max-width:480px){ .brand-txt .b-full{display:none} .brand-txt .b-short{display:inline} .brand-txt{font-size:.95rem} }
 .nav{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
 .nav a{color:var(--muted);padding:10px 14px;border-radius:var(--pill);font-size:.92rem;min-height:44px;display:flex;align-items:center}
 .nav a:hover{color:var(--gold-2);background:var(--card)}
@@ -107,172 +112,172 @@ h2.title{font-family:var(--f-head);font-weight:800;font-size:clamp(26px,4.5vw,40
   pointer-events:none}
 .hero > *{position:relative}
 .hero .kicker{color:var(--teal);font-weight:700;font-size:.95rem}
-.hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(52px,11vw,104px);line-height:1.25;color:var(--gold-2);margin:6px 0 10px}
+.hero h1{
+  font-family:var(--f-head);font-weight:400;line-height:1.35;
+  font-size:clamp(56px,12vw,110px);margin:6px 0 12px;
+  background:linear-gradient(180deg,var(--gold-3) 0%,var(--gold-2) 45%,var(--gold-4) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(217,175,92,.35));
+}
 .hero .lede{color:var(--muted);font-size:clamp(1rem,2.4vw,1.2rem);max-width:52ch;margin-inline:auto}
 .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:var(--sp-5)}
 .badge{border:1px solid var(--line);color:var(--ink);background:var(--card);border-radius:var(--pill);padding:8px 16px;font-size:.88rem}
 .badge b{color:var(--gold)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:var(--sp-6)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:var(--pill);font-weight:700;font-size:1rem;border:1px solid transparent;transition:.3s ease;cursor:pointer}
-.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1F1403}
-.btn-primary:hover{filter:brightness(1.06);color:#1F1403}
-.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 28px;border-radius:var(--pill);font-weight:800;font-size:1rem;border:1px solid transparent;transition:.3s ease}
+.btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold-4));color:#1F1403}
+.btn-gold:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
 .btn-ghost:hover{background:var(--card);color:var(--gold-2)}
-.btn[disabled]{opacity:.6;cursor:not-allowed}
-.quote{max-width:640px;margin:var(--sp-6) auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-5) var(--sp-6)}
-.quote p{font-size:1.02rem;line-height:2.1;color:var(--ink)}
-.quote cite{display:block;margin-top:var(--sp-3);color:var(--gold);font-size:.9rem;font-style:normal}
-/* ===================== NAIRIKA ===================== */
-.nairika-grid{display:grid;gap:var(--sp-6)}
-@media(min-width:900px){ .nairika-grid{grid-template-columns:1.2fr .8fr;align-items:start} }
-.video-frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg-3)}
-.video-frame video{width:100%;aspect-ratio:16/9;display:block;background:#000}
-.hook{margin-top:var(--sp-4);background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:var(--radius-sm);padding:var(--sp-4) var(--sp-5);color:var(--ink);font-weight:600}
-.hook small{display:block;color:var(--muted);font-weight:400;margin-top:6px}
-.poster-figure{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:420px}
-.poster-figure img{width:100%}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-3);margin-top:var(--sp-6)}
-.gallery figure{margin:0;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:var(--card)}
-.gallery img{width:100%;height:150px;object-fit:cover;transition:transform .4s ease}
-@media (prefers-reduced-motion: no-preference){ .gallery img:hover{transform:scale(1.05)} }
-@media(max-width:480px){ .gallery{grid-template-columns:repeat(2,1fr)} .gallery img{height:130px} }
-.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--sp-3);margin-top:var(--sp-6)}
-.crew div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 16px;font-size:.92rem}
-.crew span{color:var(--muted);display:block;font-size:.82rem}
-.crew b{color:var(--ink);font-weight:600}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+/* ===================== QUOTE ===================== */
+.quote{padding-block:var(--sp-7);text-align:center}
+.quote blockquote{max-width:720px;margin-inline:auto;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-6) var(--sp-5);position:relative}
+.quote blockquote::before{content:"❝";position:absolute;top:-18px;inset-inline-start:28px;font-size:2.4rem;color:var(--gold);line-height:1}
+.quote p{font-size:1.15rem;line-height:2.1;color:var(--ink)}
+.quote cite{display:block;margin-top:var(--sp-3);color:var(--gold);font-style:normal;font-weight:700;font-size:.95rem}
+/* ===================== NAIRIKA / MEDIA ===================== */
+.media-main{margin-top:var(--sp-5)}
+.media-main video{width:100%;border-radius:var(--radius);border:1px solid var(--line);background:#000;aspect-ratio:16/9;object-fit:contain}
+.media-main figcaption{margin-top:var(--sp-3);color:var(--muted);font-size:.95rem;text-align:center}
+.media-main figcaption b{color:var(--gold-2)}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:var(--sp-5)}
+.g-tile{border:1px solid var(--line);border-radius:var(--radius-sm);padding:0;background:var(--card);overflow:hidden;transition:.3s ease;display:block;width:100%}
+.g-tile img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:.3s ease}
+.g-tile.g-poster img{aspect-ratio:707/1000}
+.g-tile:hover img{transform:scale(1.04)}
+.g-tile:hover{border-color:var(--gold)}
+@media(max-width:400px){ .g-grid{grid-template-columns:repeat(2,1fr)} }
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:var(--sp-5)}
+.cast-row{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 16px}
+.cast-row .role{color:var(--muted);font-size:.9rem}
+.cast-row .who{font-weight:700;color:var(--ink);text-align:left}
 .actors{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--sp-4)}
-.actors span{background:var(--card);border:1px solid var(--line-2);color:var(--ink);border-radius:var(--pill);padding:6px 14px;font-size:.9rem}
-.venue{margin-top:var(--sp-6);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-5);display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:center;justify-content:space-between}
-.venue p{color:var(--muted);font-size:.95rem}
-.venue p b{color:var(--ink)}
+.actor{background:var(--card);border:1px solid var(--line-2);border-radius:var(--pill);padding:8px 18px;font-weight:600;font-size:.95rem}
+.venue{margin-top:var(--sp-6);background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-5)}
+.venue p{color:var(--muted)}
+.venue b{color:var(--ink)}
 /* ===================== RESERVE ===================== */
-.cd{background:var(--card);border:1px solid var(--line-2);border-radius:var(--pill);display:inline-block;padding:10px 20px;color:var(--teal);font-weight:700;font-size:.95rem;margin-bottom:var(--sp-5)}
-.cap-status{font-size:.82rem;color:var(--muted);margin-bottom:var(--sp-4)}
-.session-cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-bottom:var(--sp-5)}
-@media(max-width:640px){ .session-cards{grid-template-columns:1fr} }
-.scard{position:relative;display:flex;flex-direction:column;gap:4px;padding:var(--sp-4) var(--sp-5);border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);cursor:pointer;transition:.3s;min-height:44px}
-.scard input{position:absolute;opacity:0;pointer-events:none}
-.scard:hover{border-color:var(--line-2)}
-.scard:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:3px}
-.scard.selected{border-color:var(--gold);background:var(--card-2);box-shadow:inset 0 0 0 1px var(--gold)}
-.scard.full{opacity:.55;cursor:not-allowed}
-.sc-tag{color:var(--teal);font-size:.8rem;font-weight:700}
-.sc-date{font-size:1.05rem;font-weight:800}
-.sc-time{color:var(--muted);font-size:.9rem}
-.sc-cap{color:var(--gold);font-size:.85rem;font-weight:700}
-.sc-stamp{display:none;position:absolute;top:12px;inset-inline-end:14px;border:1.5px solid var(--danger);color:var(--danger);transform:rotate(-8deg);padding:2px 12px;border-radius:8px;font-weight:800;font-size:.8rem;background:rgba(240,163,163,.08)}
-.scard.full .sc-stamp{display:inline-block}
-.sessions-note{color:var(--muted);font-size:.88rem;margin-bottom:var(--sp-5)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
-@media(max-width:640px){ .form-grid{grid-template-columns:1fr} }
-.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
-.field input{width:100%;background:var(--bg-3);border:1.5px solid var(--line);border-radius:var(--radius-sm);color:var(--ink);padding:12px 14px;min-height:48px;transition:border-color .3s}
-.field input:focus{border-color:var(--teal);outline:none}
-.stepper{display:flex;align-items:center;gap:8px}
-.stepper button{width:48px;height:48px;border-radius:var(--radius-sm);border:1.5px solid var(--line);background:var(--card);color:var(--gold);font-size:1.3rem;font-weight:800;transition:.3s}
+.cap-status{display:inline-flex;align-items:center;gap:8px;background:var(--bg-2);border:1px solid var(--line-2);color:var(--muted);border-radius:var(--pill);padding:8px 18px;font-size:.9rem;margin-top:var(--sp-4)}
+.cap-status .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+.sess-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:var(--sp-5)}
+@media(max-width:640px){ .sess-grid{grid-template-columns:1fr} }
+.session-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4) var(--sp-5);display:flex;gap:12px;align-items:flex-start;transition:.3s ease;position:relative}
+.session-card:hover{border-color:var(--gold)}
+.session-card input[type="radio"]{width:20px;height:20px;margin-top:10px;accent-color:var(--gold);flex:none;cursor:pointer}
+.session-card.full{opacity:.6}
+.session-card .s-cap{color:var(--teal);font-size:.88rem;font-weight:700}
+.session-card .s-cap.done{color:var(--danger)}
+.session-card .s-note{color:var(--muted);font-size:.82rem}
+.gcal{font-size:.8rem;display:inline-block;margin-top:4px}
+.form-card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-6) var(--sp-5);margin-top:var(--sp-6)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){ .f-row{grid-template-columns:1fr} }
+.field{margin-bottom:var(--sp-4)}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px;color:var(--ink)}
+.field input[type="text"],.field input[type="tel"]{width:100%;min-height:48px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--ink);padding:10px 14px;transition:border-color .3s}
+.field input:focus{border-color:var(--gold);outline:none}
+.field .err{color:var(--danger);font-size:.82rem;margin-top:4px;min-height:1.2em;display:block}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:48px;height:48px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--card);color:var(--gold);font-size:1.4rem;font-weight:800;line-height:1}
 .stepper button:hover{background:var(--card-2)}
-.stepper input{text-align:center;font-weight:800;font-size:1.1rem}
-.field .hint{color:var(--muted);font-size:.8rem;margin-top:6px}
-.form-actions{margin-top:var(--sp-5);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}
-.res{border-radius:var(--radius);padding:var(--sp-5);margin-top:var(--sp-5);border:1px solid var(--line)}
-.res.err{border-color:rgba(240,163,163,.5);background:rgba(240,163,163,.06);color:var(--danger)}
-.res.err b{color:var(--ink)}
-/* بلیط دیجیتال */
-.ticket{border:1.5px solid var(--gold);border-radius:var(--radius);background:linear-gradient(160deg,var(--card-2),var(--card));padding:var(--sp-5) var(--sp-6);margin-top:var(--sp-5);position:relative;overflow:hidden}
-.ticket::before{content:"";position:absolute;inset-inline-start:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(217,175,92,.18),transparent 70%)}
-.t-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:var(--sp-3);margin-bottom:var(--sp-4)}
-.t-brand{color:var(--muted);font-size:.85rem;font-weight:700}
-.t-free{color:var(--gold);border:1px solid var(--line);border-radius:var(--pill);padding:2px 12px;font-size:.78rem;font-weight:800}
-.t-ok{color:var(--gold-2);font-weight:800;font-size:1.1rem;margin-bottom:var(--sp-3)}
-.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3);margin-bottom:var(--sp-4)}
-@media(max-width:560px){ .t-grid{grid-template-columns:1fr} }
-.t-grid span{display:block;color:var(--muted);font-size:.78rem}
-.t-grid b{color:var(--ink);font-size:.95rem}
-.t-code{font-family:monospace;font-size:clamp(1.15rem,4vw,1.5rem);letter-spacing:.12em;color:var(--gold);background:var(--bg-3);border:1px dashed var(--gold);border-radius:var(--radius-sm);padding:10px 16px;text-align:center;margin-bottom:var(--sp-3);direction:ltr}
-.t-note{color:var(--muted);font-size:.85rem;margin-bottom:var(--sp-4)}
-.t-actions{display:flex;flex-wrap:wrap;gap:10px}
-.t-actions .btn{min-height:44px;padding:9px 18px;font-size:.9rem}
-/* لیست انتظار */
-.wl{margin-top:var(--sp-5);background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);padding:var(--sp-5)}
-.wl p{color:var(--muted);font-size:.95rem}
-.wl form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:var(--sp-4);align-items:end}
-@media(max-width:640px){ .wl form{grid-template-columns:1fr} }
-.form-msg{margin-top:var(--sp-3);font-size:.9rem}
-.form-msg.ok{color:var(--teal)}
-.form-msg.err{color:var(--danger)}
-.reserve-done{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-6);text-align:center;color:var(--muted)}
-.reserve-done b{color:var(--gold)}
-/* استعلام کد */
-.lookup{margin-top:var(--sp-5)}
-.lookup summary{cursor:pointer;color:var(--teal);font-weight:700;min-height:44px;display:flex;align-items:center;font-size:.92rem}
-.lookup form{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:var(--sp-3);max-width:480px}
-@media(max-width:480px){ .lookup form{grid-template-columns:1fr} }
-/* ===================== NEWS ===================== */
-.news-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-6);max-width:640px}
-.news-card form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:var(--sp-4)}
-@media(max-width:640px){ .news-card form{grid-template-columns:1fr} }
-/* ===================== NAZR ===================== */
-.nazr-box{background:linear-gradient(160deg,var(--card-2),var(--card));border:1.5px solid var(--gold);border-radius:var(--radius);padding:var(--sp-6);max-width:560px;text-align:center}
-.nazr-box .nazr-title{color:var(--gold);font-weight:800;font-size:1.1rem;margin-bottom:var(--sp-2)}
-.nazr-box p{color:var(--muted)}
-.card-num{font-family:monospace;font-size:clamp(1.3rem,5vw,1.7rem);letter-spacing:.08em;color:var(--gold);direction:ltr;margin:var(--sp-4) 0 4px}
-.nazr-box .bank{font-size:.85rem;margin-bottom:var(--sp-4)}
-/* ===================== FAQ ===================== */
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:var(--sp-3);overflow:hidden}
-.faq summary{cursor:pointer;padding:16px 20px;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.stepper input{width:80px;text-align:center;min-height:48px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--ink);font-weight:800}
+.stepper .st-hint{color:var(--muted);font-size:.82rem}
+.hp{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none}
+.note-box{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:12px 16px;color:var(--muted);font-size:.9rem;margin-top:var(--sp-4)}
+.note-box b{color:var(--teal)}
+.form-msg{min-height:1.4em;margin-top:var(--sp-3);font-weight:700}
+.form-msg.ok{color:var(--teal)} .form-msg.bad{color:var(--danger)}
+/* ticket */
+.ticket{background:linear-gradient(180deg,var(--card-2),var(--card));border:2px solid var(--gold);border-radius:var(--radius);padding:var(--sp-6) var(--sp-5);margin-top:var(--sp-5);text-align:center}
+.ticket h3{color:var(--gold-2);font-size:1.5rem}
+.t-dup{color:var(--muted);font-size:.9rem;margin-top:6px}
+.t-code{margin:var(--sp-4) auto;background:var(--bg-3);border:1px dashed var(--gold);border-radius:var(--radius-sm);padding:14px 10px;max-width:440px}
+.t-code span{display:block;color:var(--muted);font-size:.82rem}
+.t-code b{font-size:clamp(1.5rem,6vw,2.2rem);letter-spacing:.3em;color:var(--gold-2);word-break:break-all;direction:ltr;display:block;margin-top:4px}
+.t-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;color:var(--muted);font-size:.95rem}
+.t-grid b{color:var(--ink)}
+.t-note{color:var(--muted);font-size:.85rem;margin-top:var(--sp-3)}
+.t-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:var(--sp-4)}
+.t-actions .btn{min-height:44px;padding:10px 22px;font-size:.92rem}
+/* lookup */
+.lookup{margin-top:var(--sp-5);background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-5)}
+.lookup p{color:var(--muted);font-size:.9rem}
+.lookup .lk-row{display:flex;flex-wrap:wrap;gap:6px 16px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:10px 14px;margin-top:10px;font-size:.92rem}
+.lookup .lk-row b{color:var(--gold-2);letter-spacing:.2em;direction:ltr}
+/* ===================== NEWS / NAZR ===================== */
+.nazr-card{background:var(--bg-2);border:1px solid var(--gold);border-radius:var(--radius);padding:var(--sp-6) var(--sp-5);text-align:center;max-width:560px;margin-inline:auto}
+.card-no{direction:ltr;font-size:clamp(1.3rem,4.5vw,1.8rem);font-weight:800;letter-spacing:.08em;color:var(--gold-2);margin:var(--sp-3) 0 4px;word-break:break-all}
+.card-bank{color:var(--muted);font-size:.9rem}
+.copy-btn{margin-top:var(--sp-4)}
+/* faq */
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:12px;overflow:hidden}
+.faq summary{padding:16px 18px;font-weight:700;cursor:pointer;list-style:none;position:relative;min-height:44px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--gold);font-size:1.3rem;font-weight:400}
+.faq summary::after{content:"+";position:absolute;inset-inline-end:18px;color:var(--gold);font-size:1.3rem;transition:.3s}
 .faq details[open] summary::after{content:"−"}
-.faq details p{padding:0 20px 16px;color:var(--muted)}
+.faq details p{padding:0 18px 16px;color:var(--muted)}
 /* ===================== CONTACT ===================== */
-.contact-grid{display:grid;gap:var(--sp-5)}
-@media(min-width:860px){ .contact-grid{grid-template-columns:1fr 1fr} }
-.contact-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-5)}
-.msg-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:var(--sp-5)}
-.msg-link{display:inline-flex;align-items:center;gap:8px;background:var(--bg-3);border:1px solid var(--line);border-radius:var(--pill);padding:9px 16px;min-height:44px;color:var(--ink);font-weight:600;font-size:.9rem;transition:.3s}
-.msg-link:hover{background:var(--card-2);color:var(--gold-2)}
-.msg-link img,.msg-link svg{width:24px;height:24px;border-radius:6px;object-fit:contain;flex:none}
-.msg-fallback{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff;flex:none}
-.msg-fallback.alef{background:#21ADA8}
-.msg-fallback.rub{background:linear-gradient(135deg,#7C3AED,#EC4899)}
-.phones li{padding:10px 0;border-bottom:1px dashed var(--line);color:var(--muted);font-size:.95rem}
-.phones li:last-child{border-bottom:0}
-.phones a{font-weight:700;font-size:1.05rem;direction:ltr;display:inline-block}
-.phones span{color:var(--ink);font-weight:600}
-.map-btn{margin-top:var(--sp-4)}
-.contact-nazr{margin-top:var(--sp-5)}
-/* ===================== FOOTER ===================== */
-footer{background:var(--bg-3);border-top:1px solid var(--line);text-align:center;padding:var(--sp-6) var(--sp-5);color:var(--muted);font-size:.88rem}
-footer .f-brand{color:var(--gold);font-weight:800;margin-bottom:6px}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:var(--sp-5)}
+.c-item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;color:var(--ink);transition:.3s ease}
+.c-item:hover{border-color:var(--gold);color:var(--ink)}
+.c-ic{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--bg-2);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.c-ic img{width:28px;height:28px;object-fit:contain}
+.c-ic.tg{background:linear-gradient(135deg,#229ED9,#1B7FB0)}
+.c-ic.tel{background:var(--bg-2);color:var(--gold);font-size:1.2rem}
+.fb-letter{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.95rem}
+.fb-letter.bale{background:#21ADA8}
+.fb-letter.rubika{background:linear-gradient(135deg,#7B2FF7,#F107A3)}
+.c-item small{display:block;color:var(--muted);direction:ltr;text-align:end;font-size:.8rem}
+.c-item b{font-size:.98rem}
+/* ===================== FOOTER / STICKY ===================== */
+.site-foot{border-top:1px solid var(--line);background:var(--bg-3);padding:var(--sp-6) var(--sp-5);text-align:center;color:var(--muted);font-size:.85rem}
+.site-foot b{color:var(--gold)}
+.sticky-cta{position:fixed;bottom:14px;inset-inline:14px;z-index:90;display:none;align-items:center;justify-content:center;min-height:52px;border-radius:var(--pill);background:linear-gradient(180deg,var(--gold-2),var(--gold-4));color:#1F1403;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:opacity .3s,transform .3s}
+.sticky-cta.hide{opacity:0;pointer-events:none;transform:translateY(14px)}
+@media(max-width:767px){ .sticky-cta{display:flex} }
+/* ===================== LIGHTBOX ===================== */
+.lightbox{position:fixed;inset:0;z-index:150;background:rgba(4,28,38,.94);display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(92vw,900px);max-height:82vh;border-radius:var(--radius-sm);border:1px solid var(--line);object-fit:contain}
+.lb-btn{position:absolute;background:var(--card);border:1px solid var(--line);color:var(--gold-2);width:48px;height:48px;border-radius:50%;font-size:1.3rem;display:flex;align-items:center;justify-content:center}
+.lb-close{top:16px;inset-inline-start:16px}
+.lb-prev{inset-inline-end:16px;top:50%;transform:translateY(-50%)}
+.lb-next{inset-inline-start:16px;top:50%;transform:translateY(-50%)}
+.lb-btn:hover{background:var(--card-2)}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">پرش به محتوای اصلی</a>
 
-<!-- ====== آیهٔ بالای سایت ====== -->
+<!-- ====== آیه بالا ====== -->
 <div class="ayat">
-  <p class="ar">وَ نُرِیدُ أَنْ نَمُنَّ عَلَى الَّذِینَ اسْتُضْعِفُوا فِی الْأَرْضِ وَ نَجْعَلَهُمُ الْأَئِمَّةَ وَ نَجْعَلَهُمُ الْوَارِثِینَ</p>
-  <p class="fa">و اراده کردیم که بر مستضعفانِ زمین منت گذاریم و آنان را پیشوایان و وارثان قرار دهیم</p>
+  <p class="ar">وَنُرِيدُ أَن نَّمُنَّ عَلَى الَّذِينَ اسْتُضْعِفُوا فِي الْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ الْوَارِثِينَ</p>
+  <p class="fa">«و اراده کردیم که بر مستضعفانِ زمین منت نهیم و آنان را پیشوایان و وارثان [زمین] قرار دهیم» — قصص، ۵</p>
 </div>
 
-<!-- ====== هدر ====== -->
+<!-- ====== HEADER ====== -->
 <header class="site-head">
   <div class="head-in">
-    <a class="brand" href="#top" aria-label="گروه فرهنگی‌هنری وارثین — بازگشت به ابتدای صفحه">
+    <a class="brand" href="#home" aria-label="گروه فرهنگی‌هنری وارثین — صفحه اصلی">
       <img src="logo-vilayat.png" alt="نماد گروه فرهنگی‌هنری وارثین" width="48" height="48">
-      <span class="brand-txt"><span class="b-full">گروه فرهنگی‌هنری وارثین</span><span class="b-full note">(مخصوص بانوان)</span></span>
+      <span class="brand-txt">
+        <span class="b-full">گروه فرهنگی‌هنری وارثین</span><span class="b-short">گروه وارثین</span>
+        <span class="note">(مخصوص بانوان)</span>
+      </span>
     </a>
-    <nav class="nav" id="navMenu" aria-label="منوی اصلی">
+    <nav class="nav" id="nav" aria-label="منوی اصلی">
       <a href="#nairika">نائیریکا</a>
       <a href="#reserve">رزرو صندلی</a>
       <a href="#news">اخبار</a>
       <a href="#nazr" class="nav-nazr">نذر فرهنگی</a>
-      <a href="#faq">سوالات</a>
-      <a href="#contact">تماس</a>
+      <a href="#faq">سوالات متداول</a>
+      <a href="#contact">تماس با ما</a>
     </nav>
-    <a class="nazr-pill" href="#nazr">◉<span> نذر فرهنگی</span></a>
-    <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="navMenu" aria-label="باز و بسته کردن منو">
+    <a class="nazr-pill" href="#nazr" aria-label="نذر فرهنگی — حمایت مالی"><span>🌱 نذر فرهنگی</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="باز و بسته کردن منو">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -280,7 +285,7 @@ footer .f-brand{color:var(--gold);font-weight:800;margin-bottom:6px}
 
 <main id="main">
 <!-- ====== HERO ====== -->
-<section class="hero" id="top">
+<section class="hero" id="home">
   <div class="wrap">
     <p class="kicker">گروه تئاتر وارثین — پردیس</p>
     <h1>نائیریکا</h1>
@@ -292,211 +297,257 @@ footer .f-brand{color:var(--gold);font-weight:800;margin-bottom:6px}
       <span class="badge"><b>ورود رایگان</b></span>
     </div>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#reserve">رزرو صندلی رایگان</a>
-      <a class="btn btn-ghost" href="#nairika">مشاهدهٔ تیزر و گالری</a>
+      <a class="btn btn-gold" href="#reserve">رزرو صندلی رایگان</a>
+      <a class="btn btn-ghost" href="#nairika">تماشای تیزر</a>
     </div>
-    <blockquote class="quote">
-      <p>بیو هنرمند باید اهل درد باشد. و این درد نه‌تنها سرچشمهٔ زیبایی و صفای هنری، بلکه معیار انسانیت است. آدمِ بی‌درد، هنرمند نیست...</p>
-      <cite>— شهید آوینی</cite>
-    </blockquote>
   </div>
 </section>
 
-<!-- ====== نائیریکا ====== -->
+<!-- ====== QUOTE ====== -->
+<section class="quote wrap reveal">
+  <blockquote>
+    <p>هنرمند باید اهلِ درد باشد. و این درد، نه‌تنها سرچشمهٔ زیبایی و صفای هنری، بلکه معیار انسانیت است. آدمِ بی‌درد، هنرمند نیست...</p>
+    <cite>— شهید آوینی</cite>
+  </blockquote>
+</section>
+
+<!-- ====== NAIRIKA ====== -->
 <section class="section" id="nairika">
   <div class="wrap">
-    <p class="eyebrow reveal">نمایش پیشِ رو</p>
-    <h2 class="title reveal">نائیریکا</h2>
-    <p class="sub reveal">دنیایی که هیچ‌چیزش قابل پیش‌بینی نیست؛ دنیایی پر از احساسات متناقض و لحظه‌هایی که شاید گوشه‌ای از وجود خودت را در آن پیدا کنی. گروه فرهنگی‌هنری وارثین تاکنون ۸ اجرا روی صحنه برده است.</p>
-    <hr class="gold-line reveal">
-    <div class="nairika-grid" style="margin-top:var(--sp-6)">
-      <div class="reveal">
-        <div class="video-frame">
-          <video controls preload="metadata" poster="nairika-frame-1.jpg">
-            <source src="nairika-teaser.mp4" type="video/mp4">
-            مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-          </video>
-        </div>
-        <div class="hook">
-          چرا ساکتی؟ چرا حرف نمی‌زنی؟ برای حفظ جان خودت و بچه‌هاات بگو که خدای تو فرعونه!
-          <small>اولین تیزر نمایش نائیریکا — گروه وارثین</small>
-        </div>
-      </div>
-      <div class="reveal">
-        <figure class="poster-figure">
-          <img src="poster-nairika.jpg" alt="پوستر نمایش نائیریکا" loading="lazy" decoding="async">
-        </figure>
-      </div>
+    <p class="eyebrow">نمایش پیشِ رو</p>
+    <h2 class="title">نائیریکا</h2>
+    <p class="sub">دنیایی که هیچ‌چیزش قابل پیش‌بینی نیست؛ دنیایی پر از احساسات متناقض و لحظه‌هایی که شاید گوشه‌ای از وجود خودت را در آن پیدا کنی. گروه فرهنگی‌هنری وارثین تاکنون <b>۸ اجرا</b> روی صحنه برده است.</p>
+
+    <!-- تیزر + پوستر + گالری (یکپارچه) -->
+    <figure class="media-main reveal">
+      <video controls preload="metadata" poster="nairika-frame-1.jpg" playsinline>
+        <source src="nairika-teaser.mp4" type="video/mp4">
+        مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند؛ تیزر را می‌توانید در کانال‌های گروه ببینید.
+      </video>
+      <figcaption>«چرا ساکتی؟ چرا حرف نمی‌زنی؟ برای حفظ جان خودت و بچه‌هاات بگو که خدای تو فرعونه!» — <b>اولین تیزر نمایش نائیریکا</b></figcaption>
+    </figure>
+
+    <div class="g-grid reveal" role="group" aria-label="گالری تصاویر نائیریکا">
+      <button class="g-tile g-poster" data-lightbox type="button" aria-label="بزرگ‌نمایی پوستر نمایش نائیریکا">
+        <img src="poster-nairika.jpg" alt="پوستر رسمی نمایش نائیریکا" loading="lazy" width="707" height="1000">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۱ گالری">
+        <img src="nairika-frame-1.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۲ گالری">
+        <img src="nairika-frame-2.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۳ گالری">
+        <img src="nairika-frame-3.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۴ گالری">
+        <img src="nairika-frame-4.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۵ گالری">
+        <img src="nairika-frame-5.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۶ گالری">
+        <img src="nairika-frame-6.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۷ گالری">
+        <img src="nairika-frame-7.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۸ گالری">
+        <img src="nairika-frame-8.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۹ گالری">
+        <img src="nairika-frame-9.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۱۰ گالری">
+        <img src="nairika-frame-10.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۱۱ گالری">
+        <img src="nairika-frame-11.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۱۲ گالری">
+        <img src="nairika-frame-12.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
+      <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۱۳ گالری">
+        <img src="nairika-frame-13.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
+      </button>
     </div>
-    <div class="gallery reveal" aria-label="گالری تصاویر نمایش نائیریکا">
-      <figure><img src="nairika-frame-1.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-2.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-3.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-4.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-5.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-6.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-7.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-8.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-9.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-10.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-11.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-12.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
-      <figure><img src="nairika-frame-13.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
+
+    <h3 style="margin-top:var(--sp-7)">عوامل نمایش</h3>
+    <div class="cast reveal">
+      <div class="cast-row"><span class="role">نویسنده</span><span class="who">عطیه زارع</span></div>
+      <div class="cast-row"><span class="role">کارگردان</span><span class="who">سمیه سادات وصالی</span></div>
+      <div class="cast-row"><span class="role">مشاور و دستیار کارگردان</span><span class="who">فاطمه معتمد</span></div>
+      <div class="cast-row"><span class="role">منشی صحنه</span><span class="who">نرگس سادات نقوی</span></div>
+      <div class="cast-row"><span class="role">مدیر رسانه و تبلیغات</span><span class="who">فاطمه‌زهرا نبهانی</span></div>
+      <div class="cast-row"><span class="role">طراح پوستر</span><span class="who">فاطمه معتمد، فاطمه‌زهرا نبهانی</span></div>
+      <div class="cast-row"><span class="role">طراح لباس</span><span class="who">حانیه خادمی</span></div>
+      <div class="cast-row"><span class="role">مسئول لباس و اکسسوار</span><span class="who">سارا احسانی‌فرد</span></div>
+      <div class="cast-row"><span class="role">صدا و افکت</span><span class="who">منصوره تقی‌زاده</span></div>
     </div>
-    <h3 class="title reveal" style="font-size:clamp(20px,3vw,28px);margin-top:var(--sp-7)">عوامل نمایش</h3>
-    <div class="crew reveal">
-      <div><span>نویسنده</span><b>عطیه زارع</b></div>
-      <div><span>کارگردان</span><b>سمیه سادات وصالی</b></div>
-      <div><span>مشاور و دستیار کارگردان</span><b>فاطمه معتمد</b></div>
-      <div><span>منشی صحنه</span><b>نرگس سادات نقوی</b></div>
-      <div><span>مدیر رسانه و تبلیغات</span><b>فاطمه‌زهرا نبهانی</b></div>
-      <div><span>طراح پوستر</span><b>فاطمه معتمد، فاطمه‌زهرا نبهانی</b></div>
-      <div><span>طراح لباس</span><b>حانیه خادمی</b></div>
-      <div><span>مسئول لباس و اکسسوار</span><b>سارا احسانی‌فرد</b></div>
-      <div><span>صدا و افکت</span><b>منصوره تقی‌زاده</b></div>
-    </div>
-    <h3 class="title reveal" style="font-size:clamp(20px,3vw,28px);margin-top:var(--sp-6)">بازیگران</h3>
+
+    <h3 style="margin-top:var(--sp-6)">بازیگران</h3>
     <div class="actors reveal">
-      <span>ثنا تفقدرضایی</span><span>ناهید جوانمرد</span><span>معصومه ذوقی</span><span>تارا صالحی</span><span>فاطمه معتمد</span><span>فاطمه‌زهرا نبهانی</span><span>نرگس سادات نقوی</span>
+      <span class="actor">ثنا تفقدرضایی</span>
+      <span class="actor">ناهید جوانمرد</span>
+      <span class="actor">معصومه ذوقی</span>
+      <span class="actor">تارا صالحی</span>
+      <span class="actor">فاطمه معتمد</span>
+      <span class="actor">فاطمه‌زهرا نبهانی</span>
+      <span class="actor">نرگس سادات نقوی</span>
     </div>
+
     <div class="venue reveal">
-      <p><b>محل اجرا:</b> تالار شهر پردیس — پردیس، فاز ۲، میدان امام خمینی، بلوار خلیج فارس شمالی، بوستان مشاهیر<br><b>ساعت اجرا:</b> ۱۵:۰۰ (لطفاً از نیم‌ساعت قبل در تالار حضور داشته باشید)</p>
-      <a class="btn btn-ghost map-btn" href="https://nshn.ir/4b_bvo6xpxNhbO" target="_blank" rel="noopener noreferrer">مشاهده روی نقشه</a>
+      <p><b>محل اجرا:</b> تالار شهر پردیس — پردیس، فاز ۲، میدان امام خمینی، بلوار خلیج فارس شمالی، بوستان مشاهیر</p>
+      <p><b>ساعت اجرا:</b> ۱۵:۰۰ (لطفاً از نیم‌ساعت قبل اجرا در تالار حضور داشته باشید)</p>
+      <p><a href="https://nshn.ir/4b_bvo6xpxNhbO" target="_blank" rel="noopener noreferrer">مشاهده روی نقشه ↗</a></p>
     </div>
   </div>
 </section>
 
-<!-- ====== رزرو صندلی ====== -->
-<section class="section" id="reserve" style="background:var(--bg-2)">
+<!-- ====== RESERVE ====== -->
+<section class="section" id="reserve">
   <div class="wrap">
-    <p class="eyebrow reveal">بلیط رایگان</p>
-    <h2 class="title reveal">رزرو صندلی</h2>
-    <p class="sub reveal" style="margin-bottom:var(--sp-4)">نام، شمارهٔ تماس و تعداد صندلی را وارد کنید؛ کد پیگیری همان لحظه صادر می‌شود. صندلی‌ها شماره‌گذاری ندارد.</p>
-    <hr class="gold-line reveal">
-    <div id="reserveLive">
-      <p class="cd" id="countdown" aria-live="off"></p>
-      <p class="cap-status" id="capStatus" aria-live="off">در حال دریافت ظرفیت از سرور…</p>
+    <p class="eyebrow">بلیط رایگان</p>
+    <h2 class="title">رزرو صندلی</h2>
+    <p class="sub">نام، شمارهٔ تماس و تعداد صندلی را وارد کنید؛ کد پیگیری همان لحظه صادر می‌شود. صندلی‌ها شماره‌گذاری ندارد.</p>
 
-      <form id="reserveForm" novalidate>
-        <div class="session-cards" role="radiogroup" aria-label="انتخاب سانس اجرا">
-          <label class="scard" id="sc-s28">
-            <input type="radio" name="session" value="s28">
-            <span class="sc-tag">سانس اول</span>
-            <strong class="sc-date">شنبه ۲۸ آذر ۱۴۰۵</strong>
-            <span class="sc-time">ساعت ۱۵:۰۰</span>
-            <span class="sc-cap" id="cap-s28">در حال دریافت…</span>
-            <span class="sc-stamp" aria-hidden="true">تکمیل</span>
-          </label>
-          <label class="scard" id="sc-s29">
-            <input type="radio" name="session" value="s29">
-            <span class="sc-tag">سانس دوم</span>
-            <strong class="sc-date">یکشنبه ۲۹ آذر ۱۴۰۵</strong>
-            <span class="sc-time">ساعت ۱۵:۰۰</span>
-            <span class="sc-cap" id="cap-s29">در حال دریافت…</span>
-            <span class="sc-stamp" aria-hidden="true">تکمیل</span>
-          </label>
+    <p class="cap-status" id="countdown" aria-live="off"><span class="dot" aria-hidden="true"></span><span id="countdown-txt">در حال محاسبه…</span></p>
+    <p class="cap-status" aria-live="off"><span class="dot" aria-hidden="true"></span><span id="cap-txt">در حال دریافت ظرفیت از سرور…</span></p>
+
+    <!-- فرم رزرو -->
+    <form class="form-card reveal" id="reserve-form" novalidate>
+      <div class="f-row">
+        <div class="field">
+          <label for="r-name">نام و نام خانوادگی</label>
+          <input type="text" id="r-name" name="name" autocomplete="name" placeholder="مثلاً نرگس محمدی">
+          <span class="err" id="e-name"></span>
         </div>
-        <p class="sessions-note">(لطفاً از نیم‌ساعت قبل اجرا در تالار حضور داشته باشید)</p>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="rName">نام و نام خانوادگی</label>
-            <input type="text" id="rName" name="name" autocomplete="name" placeholder="مثلاً نرگس محمدی">
-          </div>
-          <div class="field">
-            <label for="rPhone">شمارهٔ موبایل</label>
-            <input type="tel" id="rPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" style="direction:ltr;text-align:end">
-            <p class="hint">کد پیگیری به همین شماره ثبت می‌شود؛ با آن می‌توانید رزرو را استعلام کنید.</p>
-          </div>
-          <div class="field">
-            <label for="seats">تعداد صندلی</label>
-            <div class="stepper">
-              <button type="button" id="seatMinus" aria-label="کاهش تعداد صندلی">−</button>
-              <input type="number" id="seats" name="seats" min="1" max="10" step="1" value="1" inputmode="numeric" style="max-width:90px">
-              <button type="button" id="seatPlus" aria-label="افزایش تعداد صندلی">+</button>
-            </div>
-            <p class="hint">حداکثر ۱۰ صندلی در هر رزرو</p>
-          </div>
+        <div class="field">
+          <label for="r-phone">شمارهٔ موبایل</label>
+          <input type="tel" id="r-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+          <span class="err" id="e-phone"></span>
         </div>
-        <input type="text" id="hp" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary" id="submitBtn">ثبت رزرو رایگان</button>
-        </div>
-      </form>
-
-      <div id="result" aria-live="polite"></div>
-
-      <!-- لیست انتظار -->
-      <div class="wl" id="waitlist" hidden>
-        <p id="wlText">ظرفیت این سانس تکمیل شده است. اگر مایل باشید، نام و شمارهٔ تماس‌تان را در لیست انتظار بنویسید تا در صورت کنسل شدن رزروها، به شما خبر بدهیم.</p>
-        <form id="wlForm">
-          <div class="field"><input type="text" id="wlName" placeholder="نام و نام خانوادگی" autocomplete="name" aria-label="نام برای لیست انتظار"></div>
-          <div class="field"><input type="tel" id="wlPhone" placeholder="۰۹۱۲۰۰۰۰۰۰۰" inputmode="tel" autocomplete="tel" aria-label="شماره موبایل برای لیست انتظار" style="direction:ltr;text-align:end"></div>
-          <button type="submit" class="btn btn-ghost">ثبت در لیست انتظار</button>
-        </form>
-        <p class="form-msg" id="wlMsg" aria-live="polite"></p>
       </div>
+      <div class="field">
+        <label for="seats">تعداد صندلی</label>
+        <div class="stepper">
+          <button type="button" id="st-minus" aria-label="کاهش تعداد صندلی">−</button>
+          <input type="text" id="seats" name="seats" inputmode="numeric" value="۱" aria-live="polite">
+          <button type="button" id="st-plus" aria-label="افزایش تعداد صندلی">+</button>
+          <span class="st-hint">حداکثر ۱۰ صندلی در هر رزرو</span>
+        </div>
+        <span class="err" id="e-seats"></span>
+      </div>
+      <fieldset style="border:0">
+        <legend style="font-weight:700;font-size:.92rem;margin-bottom:10px">انتخاب سانس</legend>
+        <div class="sess-grid">
+          <label class="session-card" data-sess="s28">
+            <input type="radio" name="session" value="s28">
+            <span>
+              <b>شنبه ۲۸ آذر ۱۴۰۵ — ساعت ۱۵:۰۰</b><br>
+              <span class="s-note">(لطفاً از نیم‌ساعت قبل اجرا در تالار حضور داشته باشید)</span><br>
+              <span class="s-cap" data-cap="s28">در حال دریافت ظرفیت…</span><br>
+              <a class="gcal" data-gcal="s28" href="#" target="_blank" rel="noopener noreferrer">افزودن به تقویم گوگل ↗</a>
+            </span>
+          </label>
+          <label class="session-card" data-sess="s29">
+            <input type="radio" name="session" value="s29">
+            <span>
+              <b>یکشنبه ۲۹ آذر ۱۴۰۵ — ساعت ۱۵:۰۰</b><br>
+              <span class="s-note">(لطفاً از نیم‌ساعت قبل اجرا در تالار حضور داشته باشید)</span><br>
+              <span class="s-cap" data-cap="s29">در حال دریافت ظرفیت…</span><br>
+              <a class="gcal" data-gcal="s29" href="#" target="_blank" rel="noopener noreferrer">افزودن به تقویم گوگل ↗</a>
+            </span>
+          </label>
+        </div>
+        <span class="err" id="e-session"></span>
+      </fieldset>
+      <input type="text" name="website" id="trap" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-gold" type="submit" id="r-submit">ثبت رزرو و دریافت کد پیگیری</button>
+      <p class="form-msg" id="r-msg" aria-live="polite"></p>
+      <div class="note-box">
+        <b>هماهنگی سانس‌ها:</b> برای اطلاع از زمان دقیق اجرا با این شماره‌ها تماس بگیرید —
+        <a href="tel:+989029999609">۰۹۰۲۹۹۹۹۶۰۹</a> · <a href="tel:+989035483522">۰۹۰۳۵۴۸۳۵۲۲</a>
+      </div>
+    </form>
 
-      <!-- استعلام کد گم‌شده -->
-      <details class="lookup">
-        <summary>کد پیگیری‌ات را گم کرده‌ای؟ با شمارهٔ موبایل استعلام کن</summary>
-        <form id="lookupForm">
-          <input type="tel" id="lookupPhone" inputmode="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" aria-label="شماره موبایل برای استعلام کد" style="direction:ltr;text-align:end;background:var(--bg-3);border:1.5px solid var(--line);border-radius:var(--radius-sm);color:var(--ink);padding:12px 14px;min-height:48px">
-          <button type="submit" class="btn btn-ghost">استعلام کد</button>
-        </form>
-        <p class="form-msg" id="lookupMsg" aria-live="polite"></p>
-      </details>
+    <!-- بلیط دیجیتال -->
+    <div class="ticket" id="ticket" hidden>
+      <h3>رزرو شما با موفقیت ثبت شد</h3>
+      <p class="t-dup" id="t-dup" hidden>شما پیش‌تر برای این سانس رزرو داشتید؛ همان کد معتبر است.</p>
+      <div class="t-code"><span>کد رزرو</span><b id="t-code">—</b></div>
+      <div class="t-grid">
+        <span>نام: <b id="t-name">—</b></span>
+        <span>سانس: <b id="t-sess">—</b></span>
+        <span>تعداد صندلی: <b id="t-seats">—</b></span>
+      </div>
+      <p class="t-note">لطفاً از نیم‌ساعت قبل اجرا در تالار حضور داشته باشید؛ ارائهٔ کد رزرو در ورود کافی است (تصویر بلیط یا پیام کفایت می‌کند).</p>
+      <div class="t-actions">
+        <button class="btn btn-gold" type="button" id="t-copy">کپی کد رزرو</button>
+        <button class="btn btn-ghost" type="button" id="t-download">دانلود بلیط (تصویر)</button>
+      </div>
     </div>
 
-    <!-- حالت پایان اجراهای آذر -->
-    <div class="reserve-done" id="reserveDone" hidden>
-      <p>اجراهای آذر به پایان رسید. <b>سانس‌های دی‌ماه به‌زودی اعلام می‌شود</b> — با ثبت‌نام در فرم اطلاع‌رسانی (بخش اخبار)، اولین نفر باخبر شوید.</p>
+    <!-- استعلام کد -->
+    <div class="lookup reveal">
+      <h3>کد پیگیری‌ات را گم کرده‌ای؟</h3>
+      <p>شمارهٔ موبایلت را وارد کن تا رزروهای ثبت‌شده را نشان بدهیم.</p>
+      <div class="stepper" style="flex-wrap:wrap">
+        <input type="tel" id="lk-phone" inputmode="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" style="flex:1;min-width:200px;max-width:280px">
+        <button class="btn btn-ghost" type="button" id="lk-btn">استعلام</button>
+      </div>
+      <div id="lk-out" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
-<!-- ====== اخبار / اطلاع‌رسانی ====== -->
+<!-- ====== NEWS ====== -->
 <section class="section" id="news">
   <div class="wrap">
-    <p class="eyebrow reveal">اخبار</p>
-    <h2 class="title reveal">اطلاع‌رسانی سانس‌های دی‌ماه</h2>
-    <p class="sub reveal">زمان‌بندی اجراهای دی‌ماه به‌زودی اعلام می‌شود. شماره و نام‌تان را ثبت کنید تا به‌محض اعلام سانس‌ها، اولین نفر باخبر شوید.</p>
-    <hr class="gold-line reveal">
-    <div class="news-card reveal" style="margin-top:var(--sp-5)">
-      <form id="newsForm" novalidate>
-        <div class="field"><input type="text" id="nName" placeholder="نام و نام خانوادگی" autocomplete="name" aria-label="نام برای اطلاع‌رسانی"></div>
-        <div class="field"><input type="tel" id="nPhone" placeholder="۰۹۱۲۰۰۰۰۰۰۰" inputmode="tel" autocomplete="tel" aria-label="شماره موبایل برای اطلاع‌رسانی" style="direction:ltr;text-align:end"></div>
-        <button type="submit" class="btn btn-primary" id="newsBtn">ثبت‌نام</button>
-      </form>
-      <p class="form-msg" id="newsMsg" aria-live="polite"></p>
-    </div>
+    <p class="eyebrow">اخبار</p>
+    <h2 class="title">اطلاع‌رسانی سانس‌های دی‌ماه</h2>
+    <p class="sub">زمان‌بندی اجراهای دی‌ماه به‌زودی اعلام می‌شود. شماره و نام‌تان را ثبت کنید تا به‌محض اعلام سانس‌ها، اولین نفر باخبر شوید.</p>
+    <form class="form-card reveal" id="news-form" novalidate>
+      <div class="f-row">
+        <div class="field">
+          <label for="n-name">نام و نام خانوادگی</label>
+          <input type="text" id="n-name" name="name" autocomplete="name" placeholder="نام شما">
+          <span class="err" id="ne-name"></span>
+        </div>
+        <div class="field">
+          <label for="n-phone">شمارهٔ موبایل</label>
+          <input type="tel" id="n-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+          <span class="err" id="ne-phone"></span>
+        </div>
+      </div>
+      <input type="text" name="website" id="trap2" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-gold" type="submit" id="n-submit">ثبت برای اطلاع‌رسانی</button>
+      <p class="form-msg" id="n-msg" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
-<!-- ====== نذر فرهنگی ====== -->
-<section class="section" id="nazr" style="background:var(--bg-2)">
+<!-- ====== NAZR ====== -->
+<section class="section" id="nazr">
   <div class="wrap">
-    <p class="eyebrow reveal">حمایت مالی</p>
-    <h2 class="title reveal">نذر فرهنگی</h2>
-    <p class="sub reveal">برگزاری نمایش‌های رایگان و فعالیت‌های فرهنگی گروه، با حضور دلسوزانهٔ شما ممکن می‌شود.</p>
-    <hr class="gold-line reveal">
-    <div class="nazr-box reveal" style="margin-top:var(--sp-5)">
-      <p class="nazr-title">نذر فرهنگی</p>
+    <p class="eyebrow">حمایت مالی</p>
+    <h2 class="title">نذر فرهنگی</h2>
+    <p class="sub" style="margin-bottom:var(--sp-5)">برگزاری نمایش‌های رایگان و فعالیت‌های فرهنگی گروه، با حضور دلسوزانهٔ شما ممکن می‌شود.</p>
+    <div class="nazr-card reveal">
       <p>در صورت تمایل به حمایت مالی، نذورات فرهنگی خود را به شماره کارت زیر واریز نمایید:</p>
-      <p class="card-num">5022&nbsp;2915&nbsp;9906&nbsp;6980</p>
-      <p class="bank">بانک پاسارگاد</p>
-      <button type="button" class="btn btn-primary copy-card" data-card="5022291599066980">کپی شماره کارت</button>
+      <p class="card-no" id="card-no">5022 2915 9906 6980</p>
+      <p class="card-bank">بانک پاسارگاد</p>
+      <button class="btn btn-gold copy-btn" type="button" id="copy-card">کپی شماره کارت</button>
     </div>
   </div>
 </section>
 
-<!-- ====== سوالات متداول ====== -->
+<!-- ====== FAQ ====== -->
 <section class="section" id="faq">
   <div class="wrap">
-    <p class="eyebrow reveal">سوالات متداول</p>
-    <h2 class="title reveal">هر چه باید بدانی</h2>
-    <hr class="gold-line reveal">
-    <div class="faq reveal" style="margin-top:var(--sp-5)">
+    <p class="eyebrow">سوالات متداول</p>
+    <h2 class="title">هر چه باید بدانی</h2>
+    <div class="faq reveal">
       <details>
         <summary>نمایش نائیریکا برای چه کسانی است؟</summary>
         <p>نمایش تنها برای بانوان است و درجهٔ سنی بالای ۹ سال دارد؛ ورود آقایان و پسران مجاز نمی‌باشد.</p>
@@ -525,559 +576,482 @@ footer .f-brand{color:var(--gold);font-weight:800;margin-bottom:6px}
   </div>
 </section>
 
-<!-- ====== تماس و راه‌های ارتباطی ====== -->
-<section class="section" id="contact" style="background:var(--bg-2)">
+<!-- ====== CONTACT ====== -->
+<section class="section" id="contact">
   <div class="wrap">
-    <p class="eyebrow reveal">ارتباط با ما</p>
-    <h2 class="title reveal">راه‌های ارتباطی</h2>
-    <hr class="gold-line reveal">
-    <div class="contact-grid" style="margin-top:var(--sp-6)">
-      <div class="contact-card reveal">
-        <h3 style="margin-bottom:var(--sp-4);font-size:1.05rem">پیام‌رسان‌های گروه</h3>
-        <div class="msg-row">
-          <a class="msg-link" href="https://ble.ir/5JaZrdyBZp" target="_blank" rel="noopener noreferrer">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Bale_logo.png/128px-Bale_logo.png" data-alt-src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Bale_logo.png|https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Bale_logo.png/64px-Bale_logo.png" data-fb="alef" data-fb-text="ب" width="24" height="24" alt="بله" loading="lazy" referrerpolicy="no-referrer">
-            <span>بله</span>
-          </a>
-          <a class="msg-link" href="https://rubika.ir/varesin" target="_blank" rel="noopener noreferrer">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Rubika_Icon.png/128px-Rubika_Icon.png" data-alt-src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Rubika_Icon.png|https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Rubika_Icon.png/64px-Rubika_Icon.png" data-fb="rub" data-fb-text="R" width="24" height="24" alt="روبیکا" loading="lazy" referrerpolicy="no-referrer">
-            <span>روبیکا</span>
-          </a>
-          <a class="msg-link" href="https://t.me/varesin" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path d="M5.5 11.7l11.4-4.4c.5-.2 1 .1.8.9l-1.9 9.1c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.7-.1-1z" fill="#fff"/></svg>
-            <span>تلگرام</span>
-          </a>
-        </div>
-        <ul class="phones">
-          <li><span>هماهنگی سانس و پشتیبانی:</span> <a href="tel:+989029999609">۰۹۰۲۹۹۹۹۶۰۹</a> · <a href="tel:+989035483522">۰۹۰۳۵۴۸۳۵۲۲</a></li>
-          <li><span>شمارهٔ گروه:</span> <a href="tel:+989334081531">۰۹۳۳۴۰۸۱۵۳۱</a></li>
-          <li><span>مدارس و مراکز:</span> <a href="tel:+989127394925">۰۹۱۲۷۳۹۴۹۲۵</a></li>
-        </ul>
-        <p style="color:var(--muted);font-size:.9rem;margin-top:var(--sp-3)">برای هماهنگی سانس اجرا، با شماره‌های هماهنگی تماس بگیرید تا از زمان برگزاری باخبر شوید.</p>
-        <a class="btn btn-ghost map-btn" href="https://nshn.ir/4b_bvo6xpxNhbO" target="_blank" rel="noopener noreferrer">تالار شهر پردیس روی نقشه</a>
-      </div>
-      <div class="contact-card reveal contact-nazr">
-        <div class="nazr-box" style="max-width:none;border-width:1px">
-          <p class="nazr-title">نذر فرهنگی</p>
-          <p>در صورت تمایل به حمایت مالی، نذورات فرهنگی خود را به شماره کارت زیر واریز نمایید:</p>
-          <p class="card-num">5022&nbsp;2915&nbsp;9906&nbsp;6980</p>
-          <p class="bank">بانک پاسارگاد</p>
-          <button type="button" class="btn btn-ghost copy-card" data-card="5022291599066980">کپی شماره کارت</button>
-        </div>
-      </div>
+    <p class="eyebrow">ارتباط با ما</p>
+    <h2 class="title">راه‌های ارتباطی</h2>
+    <div class="c-grid reveal">
+      <a class="c-item" href="https://t.me/varesin" target="_blank" rel="noopener noreferrer">
+        <span class="c-ic tg" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.04 15.31l-.38 5.32c.54 0 .78-.23 1.06-.5l2.55-2.44 5.28 3.87c.97.53 1.66.26 1.92-.9L23.9 3.34c.31-1.43-.52-1.99-1.46-1.64L1.7 10.02c-1.39.54-1.37 1.32-.24 1.67l4.94 1.54L18.44 5.9c.54-.36 1.03-.16.63.2L9.04 15.31z"/></svg>
+        </span>
+        <span><b>تلگرام</b><small>t.me/varesin</small></span>
+      </a>
+      <a class="c-item" href="https://ble.ir/5JaZrdyBZp" target="_blank" rel="noopener noreferrer">
+        <span class="c-ic" aria-hidden="true">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Bale_logo.png/128px-Bale_logo.png"
+               data-alt-src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Bale_logo.png|https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Bale_logo.png/240px-Bale_logo.png"
+               data-fb="bale" data-fb-char="ب"
+               alt="لوگوی پیام‌رسان بله" width="28" height="28" referrerpolicy="no-referrer">
+        </span>
+        <span><b>بله</b><small>ble.ir/5JaZrdyBZp</small></span>
+      </a>
+      <a class="c-item" href="https://rubika.ir/varesin" target="_blank" rel="noopener noreferrer">
+        <span class="c-ic" aria-hidden="true">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Rubika_Icon.png/128px-Rubika_Icon.png"
+               data-alt-src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Rubika_Icon.png|https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Rubika_Icon.png/240px-Rubika_Icon.png"
+               data-fb="rubika" data-fb-char="R"
+               alt="لوگوی پیام‌رسان روبیکا" width="28" height="28" referrerpolicy="no-referrer">
+        </span>
+        <span><b>روبیکا</b><small>rubika.ir/varesin</small></span>
+      </a>
+      <a class="c-item" href="tel:+989334081531">
+        <span class="c-ic tel" aria-hidden="true">☎</span>
+        <span><b>تلفن گروه</b><small>0933 408 1531</small></span>
+      </a>
+      <a class="c-item" href="tel:+989127394925">
+        <span class="c-ic tel" aria-hidden="true">✎</span>
+        <span><b>هماهنگی مدارس</b><small>0912 739 4925</small></span>
+      </a>
+      <a class="c-item" href="https://nshn.ir/4b_bvo6xpxNhbO" target="_blank" rel="noopener noreferrer">
+        <span class="c-ic tel" aria-hidden="true">📍</span>
+        <span><b>تالار شهر پردیس</b><small>نشان — مسیریابی</small></span>
+      </a>
     </div>
   </div>
 </section>
 </main>
 
-<!-- ====== فوتر ====== -->
-<footer>
-  <p class="f-brand">گروه فرهنگی‌هنری وارثین</p>
-  <p>© ۱۴۰۵ — کلیهٔ حقوق این وب‌سایت متعلق به گروه فرهنگی‌هنری وارثین (پردیس) است و هرگونه استفاده از محتوا، تنها با ذکر منبع و کسب اجازه مجاز است.</p>
+<!-- ====== FOOTER ====== -->
+<footer class="site-foot">
+  <p><b>© ۱۴۰۵ گروه فرهنگی‌هنری وارثین</b> — تمامی حقوق این وب‌سایت و محتوای آن محفوظ است؛ استفاده از مطالب و تصاویر تنها با ذکر منبع و اجازهٔ گروه مجاز می‌باشد.</p>
 </footer>
 
-<script>
-(function(){
-'use strict';
-document.documentElement.classList.add('js');
+<a class="sticky-cta" id="sticky-cta" href="#reserve">رزرو صندلی رایگان</a>
 
+<!-- ====== LIGHTBOX ====== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر گالری">
+  <button class="lb-btn lb-close" type="button" id="lb-close" aria-label="بستن">×</button>
+  <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="تصویر قبلی">›</button>
+  <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="تصویر بعدی">‹</button>
+  <img id="lb-img" src="" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا">
+</div>
+
+<script>
 /* ===================== CONFIG ===================== */
 var CFG = {
-  FORM_ENDPOINT: 'https://script.google.com/macros/s/AKfycbzjoWKVeZkcaz7KXYY3S6mn4HtBMG7CCw1o4VA5-84c6m1RZhPXHbEfrjIOOpQtLoxe/exec',
-  NOTIFY_ENDPOINT: 'https://formspree.io/f/mqpbprlg',
-  CARD_NUMBER: '5022291599066980',
-  TOTAL_SEATS: 300,
-  MAX_PER_REQUEST: 10,
-  SESSIONS: {
-    s28: { label:'شنبه ۲۸ آذر ۱۴۰۵', tag:'سانس اول', start:'2026-12-19T15:00:00+03:30', gstart:'20261219T113000Z', gend:'20261219T133000Z' },
-    s29: { label:'یکشنبه ۲۹ آذر ۱۴۰۵', tag:'سانس دوم', start:'2026-12-20T15:00:00+03:30', gstart:'20261220T113000Z', gend:'20261220T133000Z' }
-  }
+  FORM: 'https://script.google.com/macros/s/AKfycbzjoWKVeZkcaz7KXYY3S6mn4HtBMG7CCw1o4VA5-84c6m1RZhPXHbEfrjIOOpQtLoxe/exec',
+  NOTIFY: 'https://formspree.io/f/mqpbprlg',
+  CARD: '5022291599066980',
+  TOTAL: 300,
+  MAX: 10,
+  SESSIONS: [
+    { id:'s28', label:'شنبه ۲۸ آذر ۱۴۰۵ — ساعت ۱۵:۰۰', start:'2026-12-19T15:00:00+03:30', gstart:'20261219T113000Z', gend:'20261219T133000Z' },
+    { id:'s29', label:'یکشنبه ۲۹ آذر ۱۴۰۵ — ساعت ۱۵:۰۰', start:'2026-12-20T15:00:00+03:30', gstart:'20261220T113000Z', gend:'20261220T133000Z' }
+  ]
 };
+function sessById(id){ for (var i=0;i<CFG.SESSIONS.length;i++){ if(CFG.SESSIONS[i].id===id) return CFG.SESSIONS[i]; } return null; }
+function sessPassed(id){ var s=sessById(id); return s ? (new Date(s.start).getTime() < Date.now()) : false; }
 
 /* ===================== HELPERS ===================== */
-function faNum(n){ return String(n).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
-function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function normDigits(v){
-  var s = String(v||''), fa='۰۱۲۳۴۵۶۷۸۹';
-  return s.replace(/[۰-۹]/g, function(d){ return fa.indexOf(d); });
-}
-function normPhone(v){
-  var s = normDigits(v).replace(/\D/g,'');
-  if (s.indexOf('98')===0 && s.length===12) s = '0'+s.substring(2);
-  if (s.length===10 && s.charAt(0)==='9') s = '0'+s;
-  return s;
-}
-function isPast(s){
-  var t = Date.parse(CFG.SESSIONS[s].start);
-  return !isNaN(t) && Date.now() > t;
-}
-function reduceMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-function copyText(txt, done){
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ legacyCopy(txt, done); });
-  } else { legacyCopy(txt, done); }
-}
-function legacyCopy(txt, done){
-  var ta = document.createElement('textarea');
-  ta.value = txt; ta.setAttribute('readonly','');
-  ta.style.position = 'fixed'; ta.style.left = '-9999px';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); done(true); } catch(e){ done(false); }
-  document.body.removeChild(ta);
-}
+var FA_D='۰۱۲۳۴۵۶۷۸۹';
+function faNum(n){ return String(n).replace(/\d/g, function(d){ return FA_D[+d]; }); }
+function normDigits(s){ return String(s||'')
+  .replace(/[۰-۹]/g, function(d){ return String(FA_D.indexOf(d)); })
+  .replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }); }
+function $(id){ return document.getElementById(id); }
+function byClass(cls){ return Array.prototype.slice.call(document.querySelectorAll('.'+cls)); }
 
-/* ===================== NAV / MENU ===================== */
-var burger = document.getElementById('burgerBtn');
-var navMenu = document.getElementById('navMenu');
-burger.addEventListener('click', function(){
-  var open = navMenu.classList.toggle('open');
-  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
-navMenu.addEventListener('click', function(e){
-  if (e.target.tagName === 'A'){ navMenu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
-});
-
-/* ===================== REVEAL ON SCROLL ===================== */
-var revealEls = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window && !reduceMotion()){
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach(function(el){ io.observe(el); });
-} else {
-  revealEls.forEach(function(el){ el.classList.add('in'); });
-}
+/* ===================== MENU ===================== */
+(function(){
+  var burger=$('burger'), nav=$('nav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if (e.target.tagName==='A'){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key==='Escape' && nav.classList.contains('open')){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); burger.focus(); }
+  });
+})();
 
 /* ===================== ACTIVE NAV ===================== */
-var secIds = ['nairika','reserve','news','nazr','faq','contact'];
-if ('IntersectionObserver' in window){
-  var navLinks = navMenu.querySelectorAll('a');
-  var secIO = new IntersectionObserver(function(entries){
+(function(){
+  var links = document.querySelectorAll('.nav a[href^="#"]');
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
-      if (en.isIntersecting){
-        navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+en.target.id); });
+      if (en.isIntersecting && map[en.target.id]){
+        links.forEach(function(a){ a.classList.remove('active'); });
+        map[en.target.id].classList.add('active');
       }
     });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  secIds.forEach(function(id){ var el = document.getElementById(id); if (el) secIO.observe(el); });
-}
+  }, { rootMargin:'-40% 0px -55% 0px' });
+  Object.keys(map).forEach(function(id){ var el=$(id); if(el) obs.observe(el); });
+})();
 
-/* ===================== MESSENGER ICON FALLBACKS ===================== */
-function msgFallback(im){
-  var alts = (im.getAttribute('data-alt-src')||'').split('|').filter(Boolean);
-  if (alts.length){
-    im.src = alts.shift();
-    im.setAttribute('data-alt-src', alts.join('|'));
-  } else {
-    var span = document.createElement('span');
-    span.className = 'msg-fallback ' + (im.getAttribute('data-fb')||'');
-    span.textContent = im.getAttribute('data-fb-text')||'';
-    span.setAttribute('aria-hidden','true');
-    im.replaceWith(span);
+/* ===================== REVEAL ===================== */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(el){ el.classList.add('in'); }); return;
   }
-}
-document.querySelectorAll('img[data-alt-src]').forEach(function(im){
-  im.addEventListener('error', function(){ msgFallback(im); });
-  /* اگر تصویر قبل از اجرای JS خطا داده باشد */
-  if (im.complete && im.naturalWidth === 0) msgFallback(im);
-});
-
-/* ===================== COPY CARD ===================== */
-document.querySelectorAll('.copy-card').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    copyText(CFG.CARD_NUMBER, function(ok){
-      var old = btn.textContent;
-      btn.textContent = ok ? 'کپی شد ✓' : 'کپی نشد — دستی کپی کنید';
-      setTimeout(function(){ btn.textContent = old; }, 2000);
-    });
-  });
-});
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); } });
+  }, { threshold:.12 });
+  els.forEach(function(el){ obs.observe(el); });
+})();
 
 /* ===================== COUNTDOWN ===================== */
-function fmtCd(ms){
-  if (ms < 60000) return 'کمتر از یک دقیقه';
-  var d = Math.floor(ms/86400000); ms -= d*86400000;
-  var h = Math.floor(ms/3600000); ms -= h*3600000;
-  var m = Math.floor(ms/60000);
-  if (d > 0) return faNum(d)+' روز و '+faNum(h)+' ساعت';
-  if (h > 0) return faNum(h)+' ساعت و '+faNum(m)+' دقیقه';
-  return faNum(m)+' دقیقه';
-}
-function updateCountdown(){
-  var el = document.getElementById('countdown');
-  if (!el || document.getElementById('reserveDone').hidden === false) return;
-  var now = Date.now();
-  var t28 = Date.parse(CFG.SESSIONS.s28.start), t29 = Date.parse(CFG.SESSIONS.s29.start);
-  if (isNaN(t28) || isNaN(t29)){ el.textContent = ''; return; }
-  if (now < t28) el.textContent = fmtCd(t28-now) + ' تا شروع سانس اول باقی است';
-  else if (now < t29) el.textContent = fmtCd(t29-now) + ' تا شروع سانس دوم باقی است';
-  else el.textContent = 'اجراهای آذر به پایان رسید — سانس‌های دی‌ماه به‌زودی اعلام می‌شود';
-}
-updateCountdown();
-setInterval(updateCountdown, 30000);
+(function(){
+  var box=$('countdown-txt');
+  function tick(){
+    var next=null;
+    for (var i=0;i<CFG.SESSIONS.length;i++){
+      if (new Date(CFG.SESSIONS[i].start).getTime() > Date.now()){ next=CFG.SESSIONS[i]; break; }
+    }
+    if (!next){ box.textContent='ثبت‌نام این سانس‌ها پایان یافته است — برای سانس‌های بعدی در بخش اخبار ثبت‌نام کنید'; return; }
+    var ms = new Date(next.start).getTime() - Date.now();
+    var d = Math.floor(ms/86400000), h = Math.floor((ms%86400000)/3600000), m = Math.floor((ms%3600000)/60000);
+    var txt = d>0 ? (faNum(d)+' روز و '+faNum(h)+' ساعت تا شروع سانس اول («نائیریکا») باقی است')
+                  : (faNum(h)+' ساعت و '+faNum(m)+' دقیقه تا شروع سانس باقی است');
+    box.textContent = txt;
+  }
+  tick(); setInterval(tick, 30000);
+})();
 
-/* ===================== CAPACITY (LIVE) ===================== */
-var capCtl = null, capRetried = false;
-var capStatus = document.getElementById('capStatus');
+/* ===================== LIVE CAPACITY ===================== */
+var capRetryDone=false, lastCap=null;
+function renderCap(data){
+  var total = data.total || CFG.TOTAL;
+  CFG.SESSIONS.forEach(function(s){
+    var booked = Math.max(0, parseInt(data[s.id],10) || 0);
+    var rem = Math.max(0, total - booked);
+    var el = document.querySelector('[data-cap="'+s.id+'"]');
+    var card = document.querySelector('.session-card[data-sess="'+s.id+'"]');
+    var radio = document.querySelector('input[name="session"][value="'+s.id+'"]');
+    if (!el || !card || !radio) return;
+    if (sessPassed(s.id)){
+      el.textContent='این سانس برگزار شده است'; el.classList.add('done');
+      radio.disabled=true; card.classList.add('full');
+    } else if (data.closed && data.closed[s.id]){
+      el.textContent='ثبت‌نام این سانس بسته شده است'; el.classList.add('done');
+      radio.disabled=true; card.classList.add('full');
+    } else if (rem<=0){
+      el.textContent='ظرفیت این سانس تکمیل شده'; el.classList.add('done');
+      radio.disabled=true; card.classList.add('full');
+    } else {
+      el.textContent='ظرفیت باقی‌مانده: '+faNum(rem)+' نفر'; el.classList.remove('done');
+      radio.disabled=false; card.classList.remove('full');
+    }
+  });
+  var now = new Date();
+  var hh = faNum(('0'+now.getHours()).slice(-2)), mm = faNum(('0'+now.getMinutes()).slice(-2));
+  $('cap-txt').textContent = 'ظرفیت از سرور به‌روزرسانی شد — ساعت '+hh+':'+mm;
+}
 function fetchCap(){
-  if (capCtl) capCtl.abort();
-  capCtl = new AbortController();
-  var timer = setTimeout(function(){ capCtl.abort(); }, 10000);
-  fetch(CFG.FORM_ENDPOINT + '?t=' + Date.now(), { signal: capCtl.signal })
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var t = ctrl ? setTimeout(function(){ ctrl.abort(); }, 10000) : null;
+  fetch(CFG.FORM+'?action=capacity', { cache:'no-store', signal: ctrl ? ctrl.signal : undefined })
     .then(function(r){ return r.json(); })
-    .then(function(d){
-      clearTimeout(timer); capRetried = false;
-      if (d && (typeof d.total === 'number' || typeof d.s28 === 'number')){
-        renderCap(d);
-        var t = new Date();
-        capStatus.textContent = 'ظرفیت: لحظه‌ای پیش به‌روزرسانی شد (' + faNum(('0'+t.getHours()).slice(-2))+':'+faNum(('0'+t.getMinutes()).slice(-2)) + ')';
-      }
+    .then(function(data){
+      if (t) clearTimeout(t);
+      if (data && data.ok){ lastCap=data; capRetryDone=false; renderCap(data); }
+      else throw new Error('bad');
     })
     .catch(function(){
-      clearTimeout(timer);
-      if (!capRetried){ capRetried = true; setTimeout(fetchCap, 4000); return; }
-      capStatus.textContent = 'به‌روزرسانی خودکار موقتاً ممکن نیست؛ برای اطلاع از ظرفیت با ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.';
+      if (t) clearTimeout(t);
+      $('cap-txt').textContent='به‌روزرسانی خودکار ممکن نشد — برای اطلاع از ظرفیت با شماره‌های هماهنگی تماس بگیرید';
+      if (!capRetryDone){ capRetryDone=true; setTimeout(fetchCap, 4000); }
     });
-}
-function applyCard(s, rem, closed){
-  var card = document.getElementById('sc-'+s);
-  var capEl = document.getElementById('cap-'+s);
-  var input = card.querySelector('input');
-  var stamp = card.querySelector('.sc-stamp');
-  card.classList.remove('full');
-  input.disabled = false;
-  if (closed){
-    card.classList.add('full'); input.disabled = true;
-    stamp.textContent = 'پایان یافته';
-    capEl.textContent = '—';
-  } else if (rem === 0){
-    card.classList.add('full'); input.disabled = true;
-    if (input.checked){ input.checked = false; card.classList.remove('selected'); }
-    stamp.textContent = 'تکمیل';
-    capEl.textContent = 'ظرفیت تکمیل شد';
-  } else if (rem === null){
-    capEl.textContent = 'ظرفیت: —';
-  } else {
-    capEl.textContent = faNum(rem) + ' صندلی باقی‌مانده';
-  }
-}
-var fullLabelsSnapshot = [];
-function renderCap(d){
-  var total = Number(d.total) || CFG.TOTAL_SEATS;
-  var states = {};
-  fullLabelsSnapshot = [];
-  ['s28','s29'].forEach(function(s){
-    var closedLocal = isPast(s);
-    var closedSrv = (d.closed && typeof d.closed[s] === 'boolean') ? d.closed[s] : false;
-    var closed = closedLocal || closedSrv;
-    var rem = (typeof d[s] === 'number') ? Math.max(0, total - d[s]) : null;
-    states[s] = { rem: rem, closed: closed };
-    applyCard(s, rem, closed);
-    if (rem === 0 && !closed) fullLabelsSnapshot.push(CFG.SESSIONS[s].label);
-  });
-  /* لیست انتظار */
-  var wl = document.getElementById('waitlist');
-  if (fullLabelsSnapshot.length){
-    wl.hidden = false;
-    document.getElementById('wlText').innerHTML = 'ظرفیت سانس <b>' + esc(fullLabelsSnapshot.join('، ')) + '</b> تکمیل شده است. اگر مایل باشید، نام و شمارهٔ تماس‌تان را در لیست انتظار بنویسید تا در صورت کنسل شدن رزروها، به شما خبر بدهیم.';
-  } else {
-    wl.hidden = true;
-  }
-  /* پایان هر دو سانس */
-  if (states.s28.closed && states.s29.closed){
-    document.getElementById('reserveLive').hidden = true;
-    document.getElementById('reserveDone').hidden = false;
-  }
 }
 fetchCap();
-setInterval(fetchCap, 60000);
+setInterval(function(){ if (!document.hidden) fetchCap(); }, 60000);
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) fetchCap(); });
 
-/* ===================== SESSION CARDS ===================== */
-document.querySelectorAll('.scard input').forEach(function(inp){
-  inp.addEventListener('change', function(){
-    document.querySelectorAll('.scard').forEach(function(c){ c.classList.remove('selected'); });
-    inp.closest('.scard').classList.add('selected');
+/* ===================== GCAL LINKS ===================== */
+(function(){
+  document.querySelectorAll('[data-gcal]').forEach(function(a){
+    var s = sessById(a.getAttribute('data-gcal')); if (!s) return;
+    a.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent('نمایش نائیریکا — گروه وارثین')
+      + '&dates=' + s.gstart + '/' + s.gend
+      + '&location=' + encodeURIComponent('تالار شهر پردیس');
   });
-});
+})();
 
-/* ===================== SEATS STEPPER ===================== */
-var seatsEl = document.getElementById('seats');
-document.getElementById('seatMinus').addEventListener('click', function(){
-  seatsEl.value = Math.max(1, (parseInt(normDigits(seatsEl.value),10)||1) - 1);
-});
-document.getElementById('seatPlus').addEventListener('click', function(){
-  seatsEl.value = Math.min(CFG.MAX_PER_REQUEST, (parseInt(normDigits(seatsEl.value),10)||1) + 1);
-});
+/* ===================== STEPPER ===================== */
+(function(){
+  var inp=$('seats'), minus=$('st-minus'), plus=$('st-plus');
+  function val(){ var v=parseInt(normDigits(inp.value),10); return isNaN(v)?1:v; }
+  function set(v){ v=Math.max(1, Math.min(CFG.MAX, v)); inp.value=faNum(v); }
+  minus.addEventListener('click', function(){ set(val()-1); });
+  plus.addEventListener('click', function(){ set(val()+1); });
+  inp.addEventListener('input', function(){ inp.value=faNum(Math.max(1, Math.min(CFG.MAX, val()))); });
+  inp.value='۱';
+})();
 
-/* ===================== RESERVATION LOOP ===================== */
-var rForm = document.getElementById('reserveForm');
-var rName = document.getElementById('rName');
-var rPhone = document.getElementById('rPhone');
-var hpEl = document.getElementById('hp');
-var submitBtn = document.getElementById('submitBtn');
-var result = document.getElementById('result');
-var submitting = false;
+/* ===================== RESERVE FORM ===================== */
+(function(){
+  var form=$('reserve-form'), msg=$('r-msg'), btn=$('r-submit');
+  function showErr(id, text){ var el=$('e-'+id); if(el) el.textContent=text||''; }
+  function clearErrs(){ ['name','phone','seats','session'].forEach(function(k){ showErr(k,''); }); msg.textContent=''; msg.className='form-msg'; }
 
-function showError(html){
-  result.innerHTML = '<div class="res err" role="alert">' + html + '</div>';
-  if (!reduceMotion() && result.scrollIntoView){
-    result.scrollIntoView({ behavior:'smooth', block:'nearest' });
-  }
-}
-function gcalLink(s){
-  var m = CFG.SESSIONS[s];
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-    + '&text=' + encodeURIComponent('نمایش تئاتر نائیریکا — گروه فرهنگی‌هنری وارثین')
-    + '&dates=' + m.gstart + '/' + m.gend
-    + '&details=' + encodeURIComponent('ورود رایگان — مخصوص بانوان، بالای ۹ سال. لطفاً از نیم‌ساعت قبل اجرا در تالار حضور داشته باشید.')
-    + '&location=' + encodeURIComponent('تالار شهر پردیس — پردیس، فاز ۲، بلوار خلیج فارس شمالی، بوستان مشاهیر');
-}
-function renderTicket(d){
-  var m = CFG.SESSIONS[d.session];
-  result.innerHTML =
-    '<div class="ticket" role="status">'
-    + '<div class="t-head"><span class="t-brand">گروه وارثین · نائیریکا</span><span class="t-free">بلیط رایگان</span></div>'
-    + '<p class="t-ok">✓ رزرو شما ثبت شد، ' + esc(d.name) + '</p>'
-    + '<div class="t-grid">'
-    + '<div><span>سانس</span><b>' + m.label + ' — ساعت ۱۵:۰۰</b></div>'
-    + '<div><span>تعداد صندلی</span><b>' + faNum(d.seats) + '</b></div>'
-    + '<div><span>شمارهٔ شما</span><b>' + esc(faNum(d.phone)) + '</b></div>'
-    + '</div>'
-    + '<p class="t-code" id="ticketCode">' + esc(d.code) + '</p>'
-    + '<p class="t-note">کد پیگیری را نزد خود نگه دارید و لطفاً از نیم‌ساعت قبل اجرا در تالار حضور داشته باشید. صندلی‌ها شماره‌گذاری ندارد.</p>'
-    + '<div class="t-actions">'
-    + '<button type="button" class="btn btn-ghost" id="dlReceipt">دانلود رسید</button>'
-    + '<button type="button" class="btn btn-ghost" id="copyCode">کپی کد پیگیری</button>'
-    + '<a class="btn btn-ghost" href="' + gcalLink(d.session) + '" target="_blank" rel="noopener noreferrer">افزودن به تقویم گوگل</a>'
-    + '<button type="button" class="btn btn-ghost" id="shareTkt">اشتراک‌گذاری</button>'
-    + '</div></div>';
-  document.getElementById('dlReceipt').addEventListener('click', function(){ downloadReceipt(d); });
-  document.getElementById('copyCode').addEventListener('click', function(){
-    var b = document.getElementById('copyCode');
-    copyText(d.code, function(ok){
-      b.textContent = ok ? 'کپی شد ✓' : 'کپی نشد';
-      setTimeout(function(){ b.textContent = 'کپی کد پیگیری'; }, 2000);
-    });
-  });
-  document.getElementById('shareTkt').addEventListener('click', function(){
-    var text = 'رزرو نمایش نائیریکا (گروه فرهنگی‌هنری وارثین)\n' + m.label + ' — ساعت ۱۵:۰۰ — تالار شهر پردیس\nکد پیگیری: ' + d.code;
-    if (navigator.share){
-      navigator.share({ title:'رزرو نائیریکا', text:text }).catch(function(){});
-    } else {
-      copyText(text, function(ok){
-        alert(ok ? 'متن رزرو کپی شد؛ می‌توانید آن را برای دیگران بفرستید.' : 'کپی ناموفق بود؛ کد پیگیری: ' + d.code);
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearErrs();
+    if ($('trap').value) return; /* هانی‌پات ضد ربات */
+    var name = $('r-name').value.trim().replace(/\s+/g,' ');
+    var phone = normDigits($('r-phone').value.trim()).replace(/\D/g,'');
+    var seats = parseInt(normDigits($('seats').value),10) || 1;
+    var sessEl = document.querySelector('input[name="session"]:checked');
+    var ok = true;
+    if (name.length < 3){ showErr('name','نام را کامل وارد کنید.'); ok=false; }
+    if (!/^09\d{9}$/.test(phone)){ showErr('phone','شمارهٔ موبایل معتبر نیست (۱۱ رقم، شروع با ۰۹).'); ok=false; }
+    if (!(seats>=1 && seats<=CFG.MAX)){ showErr('seats','تعداد صندلی بین ۱ تا ۱۰ است.'); ok=false; }
+    if (!sessEl){ showErr('session','یک سانس را انتخاب کنید.'); ok=false; }
+    if (!ok){ msg.textContent='لطفاً خطاهای مشخص‌شده را اصلاح کنید.'; msg.className='form-msg bad'; return; }
+
+    btn.disabled=true; var old=btn.textContent; btn.textContent='در حال ثبت…';
+    var body = new URLSearchParams({ name:name, phone:phone, seats:String(seats), session:sessEl.value });
+    fetch(CFG.FORM, { method:'POST', body: body.toString(),
+        headers:{ 'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8' } })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        btn.disabled=false; btn.textContent=old;
+        if (data && data.ok && data.code){ showTicket(data, name, sessEl.value, seats); }
+        else {
+          var reason = data && data.reason ? data.reason : 'error';
+          var texts = {
+            name:'نام را کامل وارد کنید.', phone:'شمارهٔ موبایل معتبر نیست.',
+            seats:'تعداد صندلی بین ۱ تا ۱۰ است.', session:'یک سانس را انتخاب کنید.',
+            closed:'ثبت‌نام این سانس پایان یافته است.',
+            full:'ظرفیت این سانس تکمیل شده است — برای باخبر شدن از خالی شدن جا، در فرم بخش «اخبار» ثبت‌نام کنید.',
+            busy:'سرور شلوغ است؛ چند لحظه بعد دوباره تلاش کنید.',
+            nosheet:'خطای پیکربندی سرور — لطفاً با شماره‌های هماهنگی تماس بگیرید.',
+            error:'خطایی رخ داد؛ چند لحظه بعد دوباره تلاش کنید.'
+          };
+          msg.textContent = texts[reason] || texts.error;
+          msg.className='form-msg bad';
+          fetchCap();
+        }
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent=old;
+        msg.textContent='ارتباط با سرور برقرار نشد؛ اینترنت را بررسی و دوباره تلاش کنید. در صورت تکرار، با شماره‌های هماهنگی تماس بگیرید.';
+        msg.className='form-msg bad';
       });
+  });
+
+  var lastTicket={ code:'', name:'', sess:'', seats:1 };
+  function showTicket(data, name, sessId, seats){
+    var s = sessById(sessId);
+    lastTicket = { code:data.code, name:name, sess:s?s.label:sessId, seats:seats };
+    $('t-code').textContent = data.code;
+    $('t-name').textContent = name;
+    $('t-sess').textContent = s ? s.label : sessId;
+    $('t-seats').textContent = faNum(seats)+' صندلی';
+    $('t-dup').hidden = !data.duplicate;
+    var t=$('ticket'); t.hidden=false;
+    msg.textContent='کد رزرو صادر شد؛ آن را یادداشت یا دانلود کنید.';
+    msg.className='form-msg ok';
+    form.reset(); $('seats').value='۱';
+    fetchCap();
+    t.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+
+  /* کپی کد */
+  function copyText(text, btnEl, okText){
+    function done(){ var o=btnEl.textContent; btnEl.textContent=okText; setTimeout(function(){ btnEl.textContent=o; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+  $('t-copy').addEventListener('click', function(){ copyText(lastTicket.code, this, 'کپی شد ✓'); });
+
+  /* دانلود بلیط */
+  function drawTicket(){
+    var W=1000,H=580,c=document.createElement('canvas'); c.width=W; c.height=H;
+    var x=c.getContext('2d');
+    x.direction='rtl'; x.textBaseline='middle';
+    x.fillStyle='#052430'; x.fillRect(0,0,W,H);
+    x.strokeStyle='#D9AF5C'; x.lineWidth=3; x.strokeRect(18,18,W-36,H-36);
+    x.textAlign='right';
+    x.fillStyle='#E5C078'; x.font='700 32px Vazirmatn, Tahoma, sans-serif';
+    x.fillText('گروه فرهنگی‌هنری وارثین — تئاتر نائیریکا', W-60, 80);
+    x.fillStyle='#F4F1E8'; x.font='700 28px Vazirmatn, Tahoma, sans-serif';
+    x.fillText('بلیط رزرو صندلی (ورود رایگان)', W-60, 132);
+    var rows=[['نام:', lastTicket.name],['سانس:', lastTicket.sess],['تعداد صندلی:', faNum(lastTicket.seats)+' صندلی']];
+    var y=200;
+    rows.forEach(function(row){
+      x.textAlign='right'; x.fillStyle='#BFD3D6'; x.font='600 24px Vazirmatn, Tahoma, sans-serif';
+      x.fillText(row[0], W-60, y);
+      x.textAlign='left'; x.fillStyle='#F4F1E8'; x.font='700 26px Vazirmatn, Tahoma, sans-serif';
+      x.fillText(row[1], 60, y);
+      y+=62;
+    });
+    x.fillStyle='#08303E'; x.fillRect(60, 392, W-120, 104);
+    x.strokeStyle='rgba(217,175,92,.6)'; x.lineWidth=2; x.strokeRect(60, 392, W-120, 104);
+    x.textAlign='center'; x.fillStyle='#E5C078'; x.font='700 50px Vazirmatn, Tahoma, sans-serif';
+    x.fillText('کد رزرو: '+lastTicket.code, W/2, 444);
+    x.fillStyle='#BFD3D6'; x.font='22px Vazirmatn, Tahoma, sans-serif';
+    x.fillText('تالار شهر پردیس — لطفاً از نیم‌ساعت قبل اجرا در تالار حضور داشته باشید', W/2, 532);
+    return c.toDataURL('image/png');
+  }
+  $('t-download').addEventListener('click', function(){
+    try{
+      var a=document.createElement('a');
+      a.href=drawTicket();
+      a.download='varesin-ticket-'+lastTicket.code+'.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }catch(e){ alert('دانلود ممکن نشد؛ از تصویر بلیط عکس بگیرید.'); }
+  });
+})();
+
+/* ===================== LOOKUP ===================== */
+(function(){
+  var btn=$('lk-btn'), out=$('lk-out'), inp=$('lk-phone');
+  btn.addEventListener('click', function(){
+    var phone = normDigits(inp.value.trim()).replace(/\D/g,'');
+    if (!/^09\d{9}$/.test(phone)){ out.innerHTML='<p style="color:var(--danger)">شمارهٔ موبایل معتبر نیست (۱۱ رقم، شروع با ۰۹).</p>'; return; }
+    btn.disabled=true; var old=btn.textContent; btn.textContent='در حال جست‌وجو…';
+    fetch(CFG.FORM+'?action=lookup&phone='+encodeURIComponent(phone), { cache:'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        btn.disabled=false; btn.textContent=old;
+        var items = (data && (data.items||data.results||data.reservations||data.rows)) || [];
+        if (!data || !data.ok || !items.length){
+          out.innerHTML='<p style="color:var(--muted);margin-top:10px">رزروی با این شماره پیدا نشد؛ در صورت نیاز با شماره‌های هماهنگی تماس بگیرید.</p>';
+          return;
+        }
+        var html='';
+        items.forEach(function(i){
+          var code=i.code||i.Code||i['کد']||'—';
+          var sid=i.session||i.Session||'';
+          var s=sessById(String(sid).trim());
+          var label=s?s.label:String(sid);
+          var seats=faNum(i.seats||i.Seats||1);
+          html+='<div class="lk-row"><b>'+code+'</b><span>'+label+'</span><span>'+seats+' صندلی</span></div>';
+        });
+        out.innerHTML='<p style="color:var(--teal);margin-top:10px;font-weight:700">رزروهای شما:</p>'+html;
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent=old;
+        out.innerHTML='<p style="color:var(--danger)">خطا در ارتباط با سرور؛ دوباره تلاش کنید.</p>';
+      });
+  });
+})();
+
+/* ===================== NEWS FORM (Formspree) ===================== */
+(function(){
+  var form=$('news-form'), msg=$('n-msg'), btn=$('n-submit');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.textContent=''; msg.className='form-msg';
+    if ($('trap2').value) return;
+    var name=$('n-name').value.trim().replace(/\s+/g,' ');
+    var phone=normDigits($('n-phone').value.trim()).replace(/\D/g,'');
+    var ok=true;
+    $('ne-name').textContent = name.length<3 ? 'نام را کامل وارد کنید.' : ''; if(name.length<3) ok=false;
+    $('ne-phone').textContent = /^09\d{9}$/.test(phone) ? '' : 'شمارهٔ موبایل معتبر نیست.'; if(!/^09\d{9}$/.test(phone)) ok=false;
+    if (!ok){ msg.textContent='لطفاً خطاها را اصلاح کنید.'; msg.className='form-msg bad'; return; }
+    btn.disabled=true; var old=btn.textContent; btn.textContent='در حال ثبت…';
+    var fd=new FormData(); fd.append('name',name); fd.append('phone',phone); fd.append('_subject','ثبت اطلاع‌رسانی دی‌ماه — وارثین');
+    fetch(CFG.NOTIFY, { method:'POST', body:fd, headers:{ Accept:'application/json' } })
+      .then(function(r){ return r.json().catch(function(){}); })
+      .then(function(j){
+        btn.disabled=false; btn.textContent=old;
+        if (j && (j.ok || j.next)){ form.reset(); msg.textContent='ثبت شد ✓ — به‌محض اعلام سانس‌های دی‌ماه باخبرتان می‌کنیم.'; msg.className='form-msg ok'; }
+        else throw new Error('bad');
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent=old;
+        msg.textContent='ثبت ناموفق بود؛ دوباره تلاش کنید یا با شماره‌های گروه تماس بگیرید.';
+        msg.className='form-msg bad';
+      });
+  });
+})();
+
+/* ===================== COPY CARD ===================== */
+(function(){
+  var btn=$('copy-card');
+  btn.addEventListener('click', function(){
+    var text=CFG.CARD;
+    function done(){ btn.textContent='کپی شد ✓'; setTimeout(function(){ btn.textContent='کپی شماره کارت'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
     }
   });
-  if (!reduceMotion() && result.scrollIntoView){
-    result.scrollIntoView({ behavior:'smooth', block:'nearest' });
-  }
-}
-function downloadReceipt(d){
-  var m = CFG.SESSIONS[d.session];
-  var lines = [
-    'رسید رزرو نمایش نائیریکا — گروه فرهنگی‌هنری وارثین',
-    '----------------------------------------------------',
-    'نام: ' + d.name,
-    'شماره موبایل: ' + d.phone,
-    'سانس: ' + m.label + ' — ساعت ۱۵:۰۰',
-    'تعداد صندلی: ' + faNum(d.seats),
-    'کد پیگیری: ' + d.code,
-    'محل: تالار شهر پردیس (پردیس، فاز ۲، میدان امام خمینی، بلوار خلیج فارس شمالی، بوستان مشاهیر)',
-    'تاریخ ثبت: ' + new Date().toLocaleString('fa-IR'),
-    '',
-    'لطفاً از نیم‌ساعت قبل اجرا در تالار حضور داشته باشید. صندلی‌ها شماره‌گذاری ندارد.'
-  ];
-  var blob = new Blob([lines.join('\n')], { type:'text/plain;charset=utf-8' });
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'receipt-nairika.txt';
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
-}
-rForm.addEventListener('submit', function(ev){
-  ev.preventDefault();
-  if (submitting) return;
-  var name = rName.value.trim();
-  var phone = normPhone(rPhone.value);
-  var sel = document.querySelector('input[name="session"]:checked');
-  var seats = parseInt(normDigits(seatsEl.value), 10) || 0;
+})();
 
-  if (name.length < 3){ showError('لطفاً نام و نام خانوادگی را کامل وارد کنید (حداقل ۳ حرف).'); rName.focus(); return; }
-  if (!/^09\d{9}$/.test(phone)){ showError('شمارهٔ موبایل معتبر نیست؛ باید با ۰۹ شروع شود و ۱۱ رقم باشد.'); rPhone.focus(); return; }
-  if (!sel){ showError('لطفاً یکی از سانس‌ها را انتخاب کنید.'); return; }
-  if (!(seats >= 1 && seats <= CFG.MAX_PER_REQUEST)){ showError('تعداد صندلی باید بین ۱ تا ۱۰ باشد.'); seatsEl.focus(); return; }
-
-  /* تلهٔ ضدربات: اگر پر شده باشد، بدون ارسال، موفقیت ساختاری نشان می‌دهیم */
-  if (hpEl.value.trim() !== ''){
-    showError('ثبت شما انجام شد.'); return;
-  }
-
-  submitting = true;
-  submitBtn.disabled = true;
-  var oldBtn = submitBtn.textContent;
-  submitBtn.textContent = 'در حال ثبت…';
-
-  fetch(CFG.FORM_ENDPOINT, {
-    method: 'POST',
-    body: JSON.stringify({ name: name, phone: phone, session: sel.value, seats: seats, website: hpEl.value })
-  })
-  .then(function(r){ return r.json(); })
-  .then(function(res){
-    if (res && res.ok && res.code){
-      renderTicket({ name:name, phone:phone, session:sel.value, seats:seats, code:res.code });
-      rForm.reset();
-      document.querySelectorAll('.scard').forEach(function(c){ c.classList.remove('selected'); });
-      fetchCap();
-    } else {
-      var reason = res && res.reason ? res.reason : 'error';
-      if (reason === 'duplicate'){
-        var extra = res.code ? '<br><b>کد پیگیری قبلی شما: ' + esc(res.code) + '</b> — برای دیدن رزروهایتان از «استعلام کد» پایین همین بخش استفاده کنید.' : '';
-        showError('این شماره قبلاً برای همین سانس ثبت شده است.' + extra);
-      } else if (reason === 'full'){
-        showError('ظرفیت این سانس همین حالا تکمیل شد. می‌توانید سانس دیگر را انتخاب کنید یا در <b>لیست انتظار</b> نام‌نویسی کنید.');
-        fetchCap();
-      } else if (reason === 'busy'){
-        showError('سرور در این لحظه شلوغ است؛ لطفاً چند لحظه بعد دوباره دکمهٔ ثبت را بزنید.');
-      } else if (reason === 'closed'){
-        showError('زمان رزرو این سانس به پایان رسیده است.');
-        fetchCap();
-      } else if (reason === 'nosheet'){
-        showError('خطای پیکربندی سرور؛ لطفاً با ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.');
-      } else if (reason === 'name'){
-        showError('نام واردشده معتبر نیست؛ حداقل ۳ حرف وارد کنید.');
-      } else if (reason === 'phone'){
-        showError('شمارهٔ موبایل معتبر نیست.');
-      } else if (reason === 'seats'){
-        showError('تعداد صندلی باید بین ۱ تا ۱۰ باشد.');
-      } else if (reason === 'session'){
-        showError('لطفاً یکی از سانس‌ها را انتخاب کنید.');
-      } else {
-        showError('خطای غیرمنتظره در سرور رخ داد؛ لطفاً دوباره تلاش کنید یا با ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.');
-      }
+/* ===================== ICON FALLBACKS (بله / روبیکا) ===================== */
+(function(){
+  var imgs=document.querySelectorAll('img[data-alt-src]');
+  function nextOrReplace(el){
+    var list=(el.dataset.altSrc||'').split('|').filter(Boolean);
+    if (list.length){ el.src=list.shift(); }
+    else {
+      var sp=document.createElement('span');
+      sp.className='fb-letter '+(el.dataset.fb||'');
+      sp.textContent=el.dataset.fbChar||'•';
+      sp.setAttribute('aria-hidden','true');
+      el.replaceWith(sp);
     }
-  })
-  .catch(function(){
-    showError('ارتباط با سرور برقرار نشد؛ اتصال اینترنت را بررسی و دوباره تلاش کنید. در صورت تکرار با شمارهٔ پشتیبانی ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.');
-  })
-  .then(function(){
-    submitting = false;
-    submitBtn.disabled = false;
-    submitBtn.textContent = oldBtn;
+  }
+  imgs.forEach(function(el){
+    el.addEventListener('error', function(){ nextOrReplace(el); });
+    if (el.complete && el.naturalWidth===0) nextOrReplace(el);
   });
-});
+  window.addEventListener('load', function(){
+    imgs.forEach(function(el){ if (el.isConnected && el.complete && el.naturalWidth===0) nextOrReplace(el); });
+  });
+})();
 
-/* ===================== WAITLIST ===================== */
-document.getElementById('wlForm').addEventListener('submit', function(ev){
-  ev.preventDefault();
-  var msg = document.getElementById('wlMsg');
-  var form = this;
-  var name = document.getElementById('wlName').value.trim();
-  var phone = normPhone(document.getElementById('wlPhone').value);
-  if (name.length < 3 || !/^09\d{9}$/.test(phone)){
-    msg.className = 'form-msg err';
-    msg.textContent = 'نام (حداقل ۳ حرف) و شمارهٔ موبایل معتبر را وارد کنید.';
-    return;
+/* ===================== STICKY CTA ===================== */
+(function(){
+  var bar=$('sticky-cta'), res=$('reserve');
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(en){ bar.classList.toggle('hide', en[0].isIntersecting); }, { threshold:.15 }).observe(res);
+})();
+
+/* ===================== LIGHTBOX ===================== */
+(function(){
+  var tiles=Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
+  var box=$('lightbox'), img=$('lb-img'), cur=0, lastFocus=null;
+  function srcOf(tile){ var im=tile.querySelector('img'); return im?im.getAttribute('src'):''; }
+  function open(i){
+    cur=(i+tiles.length)%tiles.length;
+    img.src=srcOf(tiles[cur]);
+    lastFocus=document.activeElement;
+    box.classList.add('open');
+    $('lb-close').focus();
   }
-  var fd = new FormData();
-  fd.append('name', name);
-  fd.append('phone', phone);
-  fd.append('type', 'لیست انتظار — نائیریکا');
-  fd.append('session', fullLabelsSnapshot.join('، '));
-  msg.className = 'form-msg';
-  msg.textContent = 'در حال ثبت…';
-  fetch(CFG.NOTIFY_ENDPOINT, { method:'POST', body: fd, headers:{ 'Accept':'application/json' } })
-    .then(function(r){ return r.json(); })
-    .then(function(res){
-      if (res && res.ok){
-        msg.className = 'form-msg ok';
-        msg.textContent = 'ثبت شد ✓ در صورت باز شدن ظرفیت، با شما تماس می‌گیریم.';
-        form.reset();
-      } else {
-        msg.className = 'form-msg err';
-        msg.textContent = 'ثبت ناموفق بود؛ لطفاً با ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.';
-      }
-    })
-    .catch(function(){
-      msg.className = 'form-msg err';
-      msg.textContent = 'ارتباط برقرار نشد؛ لطفاً با ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.';
-    });
-});
-
-/* ===================== LOOKUP CODE ===================== */
-document.getElementById('lookupForm').addEventListener('submit', function(ev){
-  ev.preventDefault();
-  var msg = document.getElementById('lookupMsg');
-  var phone = normPhone(document.getElementById('lookupPhone').value);
-  if (!/^09\d{9}$/.test(phone)){
-    msg.className = 'form-msg err';
-    msg.textContent = 'شمارهٔ موبایل معتبر نیست.';
-    return;
-  }
-  msg.className = 'form-msg';
-  msg.textContent = 'در حال جست‌وجو…';
-  fetch(CFG.FORM_ENDPOINT + '?action=lookup&phone=' + encodeURIComponent(phone) + '&t=' + Date.now())
-    .then(function(r){ return r.json(); })
-    .then(function(res){
-      if (res && res.ok && res.found > 0){
-        var rows = res.codes.map(function(c){
-          var lbl = CFG.SESSIONS[c.session] ? CFG.SESSIONS[c.session].label : c.session;
-          return '<li>' + esc(lbl) + ' — ' + faNum(c.seats) + ' صندلی — کد: <b style="direction:ltr;display:inline-block">' + esc(c.code) + '</b></li>';
-        }).join('');
-        msg.className = 'form-msg ok';
-        msg.innerHTML = '<ul style="padding-inline-start:18px;list-style:disc">' + rows + '</ul>';
-      } else {
-        msg.className = 'form-msg err';
-        msg.textContent = 'رزروی با این شماره پیدا نشد؛ اگر مطمئن هستید رزرو کرده‌اید، با ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.';
-      }
-    })
-    .catch(function(){
-      msg.className = 'form-msg err';
-      msg.textContent = 'ارتباط برقرار نشد؛ لطفاً دوباره تلاش کنید.';
-    });
-});
-
-/* ===================== NOTIFY FORM (DEY) ===================== */
-document.getElementById('newsForm').addEventListener('submit', function(ev){
-  ev.preventDefault();
-  var msg = document.getElementById('newsMsg');
-  var btn = document.getElementById('newsBtn');
-  var name = document.getElementById('nName').value.trim();
-  var phone = normPhone(document.getElementById('nPhone').value);
-  if (name.length < 3 || !/^09\d{9}$/.test(phone)){
-    msg.className = 'form-msg err';
-    msg.textContent = 'نام (حداقل ۳ حرف) و شمارهٔ موبایل معتبر را وارد کنید.';
-    return;
-  }
-  btn.disabled = true;
-  msg.className = 'form-msg';
-  msg.textContent = 'در حال ثبت…';
-  var fd = new FormData();
-  fd.append('name', name);
-  fd.append('phone', phone);
-  fd.append('type', 'اطلاع‌رسانی سانس‌های دی‌ماه');
-  fetch(CFG.NOTIFY_ENDPOINT, { method:'POST', body: fd, headers:{ 'Accept':'application/json' } })
-    .then(function(r){ return r.json(); })
-    .then(function(res){
-      if (res && res.ok){
-        msg.className = 'form-msg ok';
-        msg.textContent = 'ثبت شد ✓ به‌محض اعلام سانس‌های دی‌ماه، به شما خبر می‌دهیم.';
-        document.getElementById('newsForm').reset();
-      } else {
-        msg.className = 'form-msg err';
-        msg.textContent = 'ثبت ناموفق بود؛ لطفاً بعداً تلاش کنید یا با ۰۹۰۲۹۹۹۹۶۰۹ تماس بگیرید.';
-      }
-    })
-    .catch(function(){
-      msg.className = 'form-msg err';
-      msg.textContent = 'ارتباط برقرار نشد؛ لطفاً دوباره تلاش کنید.';
-    })
-    .then(function(){ btn.disabled = false; });
-});
-
+  function close(){ box.classList.remove('open'); img.src=''; if(lastFocus) lastFocus.focus(); }
+  tiles.forEach(function(t,i){ t.addEventListener('click', function(){ open(i); }); });
+  $('lb-close').addEventListener('click', close);
+  $('lb-prev').addEventListener('click', function(){ open(cur-1); });
+  $('lb-next').addEventListener('click', function(){ open(cur+1); });
+  box.addEventListener('click', function(e){ if(e.target===box) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!box.classList.contains('open')) return;
+    if (e.key==='Escape') close();
+    if (e.key==='ArrowRight') open(cur+1);
+    if (e.key==='ArrowLeft') open(cur-1);
+  });
 })();
 </script>
 </body>

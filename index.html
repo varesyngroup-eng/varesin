@@ -93,7 +93,7 @@ h3{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.6}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.nazr-pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--gold);font-weight:700;font-size:.85rem;padding:9px 14px;border-radius:var(--pill);min-height:44px}
+.nazr-pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--gold);font-weight:700;font-size:.85rem;padding:9px 14px;border-radius:var(--pill);min-height:44px;white-space:nowrap}
 .nazr-pill:hover{background:var(--card-2);color:var(--gold-2)}
 @media(max-width:960px){
   .burger{display:flex}
@@ -103,7 +103,7 @@ h3{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.6}
   .nav .nav-nazr{display:flex}
 }
 @media(min-width:961px){ .nav .nav-nazr{display:none} }
-@media(max-width:400px){ .nazr-pill span{display:none} }
+@media(max-width:400px){ .nazr-pill{font-size:.76rem;padding:8px 11px;min-height:42px} }
 /* ===================== HERO ===================== */
 .hero{position:relative;padding-block:var(--sp-9) var(--sp-8);text-align:center;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:
@@ -124,12 +124,15 @@ h3{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.6}
 .badge{border:1px solid var(--line);color:var(--ink);background:var(--card);border-radius:var(--pill);padding:8px 16px;font-size:.88rem}
 .badge b{color:var(--gold)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:var(--sp-6)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 28px;border-radius:var(--pill);font-weight:800;font-size:1rem;border:1px solid transparent;transition:.3s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:var(--pill);font-weight:700;font-size:1rem;border:1px solid transparent;transition:.3s ease;letter-spacing:0}
 .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold-4));color:#1F1403}
 .btn-gold:hover{filter:brightness(1.08);transform:translateY(-2px)}
 .btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
 .btn-ghost:hover{background:var(--card);color:var(--gold-2)}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+@media(max-width:420px){
+  .cta-row .btn,.t-actions .btn,.copy-btn{width:100%}
+}
 /* ===================== QUOTE ===================== */
 .quote{padding-block:var(--sp-7);text-align:center}
 .quote blockquote{max-width:720px;margin-inline:auto;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-6) var(--sp-5);position:relative}
@@ -137,17 +140,33 @@ h3{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.6}
 .quote p{font-size:1.15rem;line-height:2.1;color:var(--ink)}
 .quote cite{display:block;margin-top:var(--sp-3);color:var(--gold);font-style:normal;font-weight:700;font-size:.95rem}
 /* ===================== NAIRIKA / MEDIA ===================== */
-.media-main{margin-top:var(--sp-5)}
+/* چیدمان تیزر + پوستر: موبایل = تیزر بالا، پوستر پایین (وسط‌چین)؛ دسکتاپ = پوستر ستون کنار تیزر */
+.nairika-top{display:grid;gap:var(--sp-5);margin-top:var(--sp-5)}
+.media-main{margin-top:0}
 .media-main video{width:100%;border-radius:var(--radius);border:1px solid var(--line);background:#000;aspect-ratio:16/9;object-fit:contain}
 .media-main figcaption{margin-top:var(--sp-3);color:var(--muted);font-size:.95rem;text-align:center}
 .media-main figcaption b{color:var(--gold-2)}
-.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:var(--sp-5)}
-.g-tile{border:1px solid var(--line);border-radius:var(--radius-sm);padding:0;background:var(--card);overflow:hidden;transition:.3s ease;display:block;width:100%}
+.poster-frame{background:var(--card);border:1px solid var(--gold);border-radius:var(--radius);padding:10px;max-width:340px;width:100%;margin-inline:auto;align-self:start}
+.poster-frame button{display:block;width:100%;padding:0;border:0;background:none;border-radius:10px;overflow:hidden;cursor:pointer}
+.poster-frame img{width:100%;aspect-ratio:707/1000;object-fit:cover;border-radius:10px;transition:.3s ease}
+.poster-frame button:hover img{transform:scale(1.02)}
+.poster-frame figcaption{margin-top:10px;text-align:center;color:var(--muted);font-size:.85rem}
+@media(min-width:840px){
+  .nairika-top{grid-template-columns:minmax(280px,330px) 1fr;align-items:start;gap:var(--sp-6)}
+  .nairika-top .poster-frame{order:-1}
+}
+/* گالری: کاشی‌های یکنواخت ۴:۳؛ تصویر آخر تمام‌عرض برای بستن قاب */
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:var(--sp-5)}
+.g-tile{border:1px solid var(--line);border-radius:var(--radius-sm);padding:0;background:var(--card);overflow:hidden;transition:.3s ease;display:block;width:100%;cursor:pointer}
 .g-tile img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:.3s ease}
-.g-tile.g-poster img{aspect-ratio:707/1000}
+.g-tile:last-child{grid-column:1/-1}
+.g-tile:last-child img{aspect-ratio:16/7}
 .g-tile:hover img{transform:scale(1.04)}
 .g-tile:hover{border-color:var(--gold)}
-@media(max-width:400px){ .g-grid{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:600px){
+  .g-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .g-tile:last-child img{aspect-ratio:16/9}
+}
 /* cast */
 .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:var(--sp-5)}
 .cast-row{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 16px}
@@ -163,7 +182,7 @@ h3{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.6}
 .cap-status .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
 .sess-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:var(--sp-5)}
 @media(max-width:640px){ .sess-grid{grid-template-columns:1fr} }
-.session-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4) var(--sp-5);display:flex;gap:12px;align-items:flex-start;transition:.3s ease;position:relative}
+.session-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-4) var(--sp-5);display:flex;gap:12px;align-items:flex-start;transition:.3s ease;position:relative;cursor:pointer}
 .session-card:hover{border-color:var(--gold)}
 .session-card input[type="radio"]{width:20px;height:20px;margin-top:10px;accent-color:var(--gold);flex:none;cursor:pointer}
 .session-card.full{opacity:.6}
@@ -180,13 +199,15 @@ h3{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.6}
 .field input:focus{border-color:var(--gold);outline:none}
 .field .err{color:var(--danger);font-size:.82rem;margin-top:4px;min-height:1.2em;display:block}
 .stepper{display:flex;align-items:center;gap:10px}
-.stepper button{width:48px;height:48px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--card);color:var(--gold);font-size:1.4rem;font-weight:800;line-height:1}
+.stepper button{width:48px;height:48px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--card);color:var(--gold);font-size:1.4rem;font-weight:800;line-height:1;flex:none}
 .stepper button:hover{background:var(--card-2)}
 .stepper input{width:80px;text-align:center;min-height:48px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--ink);font-weight:800}
 .stepper .st-hint{color:var(--muted);font-size:.82rem}
+@media(max-width:420px){ .stepper .st-hint{display:none} }
 .hp{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none}
 .note-box{background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:12px 16px;color:var(--muted);font-size:.9rem;margin-top:var(--sp-4)}
 .note-box b{color:var(--teal)}
+.note-box a{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .form-msg{min-height:1.4em;margin-top:var(--sp-3);font-weight:700}
 .form-msg.ok{color:var(--teal)} .form-msg.bad{color:var(--danger)}
 /* ticket */
@@ -196,6 +217,7 @@ h3{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.6}
 .t-code{margin:var(--sp-4) auto;background:var(--bg-3);border:1px dashed var(--gold);border-radius:var(--radius-sm);padding:14px 10px;max-width:440px}
 .t-code span{display:block;color:var(--muted);font-size:.82rem}
 .t-code b{font-size:clamp(1.5rem,6vw,2.2rem);letter-spacing:.3em;color:var(--gold-2);word-break:break-all;direction:ltr;display:block;margin-top:4px}
+@media(max-width:400px){ .t-code b{font-size:1.35rem;letter-spacing:.14em} }
 .t-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;color:var(--muted);font-size:.95rem}
 .t-grid b{color:var(--ink)}
 .t-note{color:var(--muted);font-size:.85rem;margin-top:var(--sp-3)}
@@ -208,9 +230,10 @@ h3{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.6}
 .lookup .lk-row b{color:var(--gold-2);letter-spacing:.2em;direction:ltr}
 /* ===================== NEWS / NAZR ===================== */
 .nazr-card{background:var(--bg-2);border:1px solid var(--gold);border-radius:var(--radius);padding:var(--sp-6) var(--sp-5);text-align:center;max-width:560px;margin-inline:auto}
-.card-no{direction:ltr;font-size:clamp(1.3rem,4.5vw,1.8rem);font-weight:800;letter-spacing:.08em;color:var(--gold-2);margin:var(--sp-3) 0 4px;word-break:break-all}
+.card-no{direction:ltr;unicode-bidi:isolate;font-size:clamp(1.05rem,4vw,1.7rem);font-weight:700;letter-spacing:.1em;color:var(--gold-2);margin:var(--sp-3) 0 4px;line-height:1.8}
+@media(max-width:360px){ .card-no{letter-spacing:.05em} }
 .card-bank{color:var(--muted);font-size:.9rem}
-.copy-btn{margin-top:var(--sp-4)}
+.copy-btn{margin-top:var(--sp-4);min-width:220px}
 /* faq */
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:12px;overflow:hidden}
 .faq summary{padding:16px 18px;font-weight:700;cursor:pointer;list-style:none;position:relative;min-height:44px}
@@ -318,19 +341,25 @@ h3{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.6}
     <h2 class="title">نائیریکا</h2>
     <p class="sub">دنیایی که هیچ‌چیزش قابل پیش‌بینی نیست؛ دنیایی پر از احساسات متناقض و لحظه‌هایی که شاید گوشه‌ای از وجود خودت را در آن پیدا کنی. گروه فرهنگی‌هنری وارثین تاکنون <b>۸ اجرا</b> روی صحنه برده است.</p>
 
-    <!-- تیزر + پوستر + گالری (یکپارچه) -->
-    <figure class="media-main reveal">
-      <video controls preload="metadata" poster="nairika-frame-1.jpg" playsinline>
-        <source src="nairika-teaser.mp4" type="video/mp4">
-        مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند؛ تیزر را می‌توانید در کانال‌های گروه ببینید.
-      </video>
-      <figcaption>«چرا ساکتی؟ چرا حرف نمی‌زنی؟ برای حفظ جان خودت و بچه‌هاات بگو که خدای تو فرعونه!» — <b>اولین تیزر نمایش نائیریکا</b></figcaption>
-    </figure>
+    <!-- تیزر + پوستر (چیدمان جداشده) -->
+    <div class="nairika-top">
+      <figure class="media-main reveal">
+        <video controls preload="metadata" poster="nairika-frame-1.jpg" playsinline>
+          <source src="nairika-teaser.mp4" type="video/mp4">
+          مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند؛ تیزر را می‌توانید در کانال‌های گروه ببینید.
+        </video>
+        <figcaption>«چرا ساکتی؟ چرا حرف نمی‌زنی؟ برای حفظ جان خودت و بچه‌هاات بگو که خدای تو فرعونه!» — <b>اولین تیزر نمایش نائیریکا</b></figcaption>
+      </figure>
+      <figure class="poster-frame reveal">
+        <button data-lightbox type="button" aria-label="بزرگ‌نمایی پوستر نمایش نائیریکا">
+          <img src="poster-nairika.jpg" alt="پوستر رسمی نمایش نائیریکا" loading="lazy" width="707" height="1000">
+        </button>
+        <figcaption>پوستر رسمی نمایش نائیریکا</figcaption>
+      </figure>
+    </div>
 
+    <!-- گالری (فقط عکس‌ها) -->
     <div class="g-grid reveal" role="group" aria-label="گالری تصاویر نائیریکا">
-      <button class="g-tile g-poster" data-lightbox type="button" aria-label="بزرگ‌نمایی پوستر نمایش نائیریکا">
-        <img src="poster-nairika.jpg" alt="پوستر رسمی نمایش نائیریکا" loading="lazy" width="707" height="1000">
-      </button>
       <button class="g-tile" data-lightbox type="button" aria-label="بزرگ‌نمایی تصویر ۱ گالری">
         <img src="nairika-frame-1.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" width="640" height="480">
       </button>
@@ -661,7 +690,6 @@ function normDigits(s){ return String(s||'')
   .replace(/[۰-۹]/g, function(d){ return String(FA_D.indexOf(d)); })
   .replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }); }
 function $(id){ return document.getElementById(id); }
-function byClass(cls){ return Array.prototype.slice.call(document.querySelectorAll('.'+cls)); }
 
 /* ===================== MENU ===================== */
 (function(){
@@ -725,7 +753,7 @@ function byClass(cls){ return Array.prototype.slice.call(document.querySelectorA
 })();
 
 /* ===================== LIVE CAPACITY ===================== */
-var capRetryDone=false, lastCap=null;
+var capRetryDone=false;
 function renderCap(data){
   var total = data.total || CFG.TOTAL;
   CFG.SESSIONS.forEach(function(s){
@@ -760,7 +788,7 @@ function fetchCap(){
     .then(function(r){ return r.json(); })
     .then(function(data){
       if (t) clearTimeout(t);
-      if (data && data.ok){ lastCap=data; capRetryDone=false; renderCap(data); }
+      if (data && data.ok){ capRetryDone=false; renderCap(data); }
       else throw new Error('bad');
     })
     .catch(function(){

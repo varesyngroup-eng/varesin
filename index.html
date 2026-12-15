@@ -957,12 +957,17 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden) 
       .then(function(data){
         btn.disabled=false; btn.textContent=old;
         var items = (data && (data.items||data.results||data.reservations||data.rows)) || [];
+        if (!items.length && data && Array.isArray(data.codes)) items = data.codes;
         if (!data || !data.ok || !items.length){
           out.innerHTML='<p style="color:var(--muted);margin-top:10px">رزروی با این شماره پیدا نشد؛ در صورت نیاز با شماره‌های هماهنگی تماس بگیرید.</p>';
           return;
         }
         var html='';
         items.forEach(function(i){
+          if (typeof i === 'string'){
+            html+='<div class="lk-row"><b>'+i+'</b></div>';
+            return;
+          }
           var code=i.code||i.Code||i['کد']||'—';
           var sid=i.session||i.Session||'';
           var s=sessById(String(sid).trim());

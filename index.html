@@ -50,12 +50,15 @@
   --dur:.3s;
 }
 *,*::before,*::after{box-sizing:border-box}
+/* مهم: attribute «hidden» باید همیشه برنده باشد وگرنه عناصری که display دارند مخفی نمی‌شوند */
+[hidden]{display:none!important}
 html{scroll-behavior:smooth; scroll-padding-top:92px}
 body{margin:0; background:var(--bg); color:var(--ink); font-family:'Vazirmatn','Segoe UI',Tahoma,sans-serif; font-size:16px; line-height:1.9; -webkit-font-smoothing:antialiased; overflow-x:hidden}
 img{max-width:100%}
 h1,h2,h3{font-family:'Lalezar','Vazirmatn',Tahoma,sans-serif; font-weight:400; line-height:1.4; margin:0}
 a{color:var(--teal)}
 button{font-family:inherit}
+a,button{touch-action:manipulation}
 ::selection{background:rgba(217,175,92,.35)}
 :focus-visible{outline:2px solid var(--gold-2); outline-offset:3px; border-radius:4px}
 [id]{scroll-margin-top:92px}
@@ -74,8 +77,9 @@ button{font-family:inherit}
 
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 26px; border-radius:var(--pill); font-size:15px; font-weight:700; cursor:pointer; border:1px solid transparent; text-decoration:none; transition:transform var(--dur) ease, background var(--dur) ease, color var(--dur) ease, border-color var(--dur) ease}
 .btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6; cursor:not-allowed; transform:none}
 .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#2A2107}
-.btn-gold:hover{transform:translateY(-2px)}
+.btn-gold:hover:not(:disabled){transform:translateY(-2px)}
 .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink)}
 .btn-ghost:hover{border-color:var(--gold); color:var(--gold-3)}
 .btn-block{width:100%}
@@ -92,11 +96,11 @@ button{font-family:inherit}
 /* ================= هدر ================= */
 .site-header{position:sticky; top:0; z-index:100; background:rgba(5,36,48,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-2)}
 .header-inner{display:flex; align-items:center; gap:14px; padding:10px 0}
-.brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); min-width:0}
 .logo-mark{position:relative; width:44px; height:44px; border-radius:50%; background:var(--card-2); border:1px solid var(--line); display:grid; place-items:center; overflow:hidden; flex:none}
 .logo-mark img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
 .logo-fallback{font-family:'Lalezar'; font-size:24px; color:var(--gold-2); line-height:1}
-.brand-name{display:flex; flex-direction:column; line-height:1.35}
+.brand-name{display:flex; flex-direction:column; line-height:1.35; min-width:0}
 .brand-name b{font-size:15.5px; font-weight:800}
 .brand-ladies{font-family:'Noto Nastaliq Urdu','Vazirmatn',serif; font-size:12px; color:var(--gold-2); line-height:2}
 .primary-nav{display:flex; align-items:center; gap:2px; margin-inline-start:auto}
@@ -111,6 +115,7 @@ button{font-family:inherit}
   .primary-nav a{padding:14px 12px; font-size:15px}
   .nav-cta{margin:8px 0 0; justify-content:center}
 }
+@media (max-width:360px){ .brand-name b{font-size:14px} .brand-ladies{font-size:11px} }
 
 /* ================= هیرو ================= */
 .hero{position:relative; padding:clamp(56px,9vw,110px) 0 clamp(44px,7vw,80px); overflow:hidden}
@@ -126,16 +131,18 @@ button{font-family:inherit}
 .chip{border:1px solid var(--line); color:var(--ink-2); background:rgba(11,53,67,.5); border-radius:var(--pill); padding:7px 14px; font-size:13px}
 .chip--gold{color:var(--gold-3); border-color:rgba(217,175,92,.45)}
 .hero-ctas{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+@media (max-width:420px){ .hero-ctas{flex-direction:column; align-items:stretch} }
 .hero-stats{display:flex; flex-wrap:wrap; gap:8px 14px; justify-content:center; align-items:center; margin:30px 0 0; color:var(--ink-3); font-size:13px}
 .hero-stats .dot{width:4px; height:4px; border-radius:50%; background:var(--gold); opacity:.7}
 
 /* ================= نمایش نائیریکا ================= */
 .show-grid{max-width:960px; margin-inline:auto}
-.stage{position:relative; aspect-ratio:16/9; background:#000; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line)}
+.stage{position:relative; aspect-ratio:16/9; min-height:210px; background:#000; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line)}
 .stage video{width:100%; height:100%; object-fit:cover; display:block; background:#000}
 .stage-cover{position:absolute; inset:0; width:100%; padding:0; border:0; background:none; cursor:pointer; display:grid; place-items:center}
 .stage-cover img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.85}
 .play-btn{position:relative; z-index:2; width:84px; height:84px; border-radius:var(--pill); background:rgba(4,28,38,.72); border:1.5px solid var(--gold); display:grid; place-items:center; color:var(--gold-3); transition:transform var(--dur) ease, background var(--dur) ease}
+@media (max-width:480px){ .play-btn{width:64px; height:64px} }
 .stage-cover:hover .play-btn{transform:scale(1.07); background:rgba(217,175,92,.25)}
 .stage-caption{text-align:center; color:var(--ink-3); font-size:13px; margin:12px 0 0}
 .teaser-desc{max-width:780px; margin:26px auto 0; color:var(--ink-2); font-size:15.5px; text-align:center}
@@ -188,7 +195,7 @@ button{font-family:inherit}
 .result-hint{color:var(--ink-3); font-size:12.5px; margin:14px 0 0}
 .poster-aside{display:grid; gap:14px; align-content:start}
 .poster-frame{margin:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--card)}
-.poster-frame img{display:block; width:100%; height:auto}
+.poster-frame img{display:block; width:100%; height:auto; max-width:100%}
 .loc-card{background:var(--card); border:1px solid var(--line-2); border-radius:var(--radius); padding:18px; font-size:13.5px; color:var(--ink-2)}
 .loc-card strong{color:var(--gold-3); display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:14.5px}
 .loc-card .btn{margin-top:12px}
@@ -199,6 +206,14 @@ button{font-family:inherit}
 .lk-code{direction:ltr; color:var(--gold-3); font-weight:800}
 .lk-session{color:var(--ink-2)}
 .lk-seats{color:var(--teal)}
+/* موبایل/تبلت: ترتیب منطقی — کارت‌های سانس → فرم رزرو → استعلام → پوستر و آدرس */
+@media (max-width:959px){
+  .sessions-grid .session-cards{order:1}
+  .sessions-grid .reserve-card{order:2}
+  .sessions-grid .lookup-card{order:3}
+  .sessions-grid .poster-aside{order:4}
+  .poster-frame{max-width:340px; margin-inline:auto}
+}
 @media(min-width:960px){
   .sessions-grid{grid-template-columns:minmax(0,1fr) 330px; grid-template-areas:"cards aside" "reserve aside" "lookup aside"; align-items:start}
   .session-cards{grid-area:cards}
@@ -206,11 +221,16 @@ button{font-family:inherit}
   .reserve-card{grid-area:reserve}
   .lookup-card{grid-area:lookup}
 }
+@media (max-width:480px){
+  .session-card{padding:16px 16px}
+  .card{padding:18px 16px}
+  .result{padding:16px 14px}
+}
 
 /* ================= سوالات متداول ================= */
 .faq-list{max-width:780px; margin-inline:auto; display:grid; gap:10px}
 .faq-item{background:var(--card); border:1px solid var(--line-2); border-radius:var(--radius-sm); overflow:hidden}
-.faq-item summary{cursor:pointer; list-style:none; padding:14px 18px; font-weight:700; font-size:15px; display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:48px}
+.faq-item summary{cursor:pointer; list-style:none; padding:14px 18px; font-weight:700; font-size:15px; display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:52px}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::after{content:'+'; font-family:'Lalezar'; font-size:24px; color:var(--gold-2); flex:none; transition:transform var(--dur)}
 .faq-item[open] summary::after{transform:rotate(45deg)}
@@ -227,19 +247,24 @@ button{font-family:inherit}
 .mess-card{display:flex; flex-direction:column; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line-2); border-radius:var(--radius); padding:22px 16px; text-decoration:none; transition:border-color var(--dur), transform var(--dur)}
 .mess-card:hover{border-color:var(--gold); transform:translateY(-3px)}
 .mess-card strong{color:var(--ink); font-size:15px}
-.mess-card span{color:var(--ink-3); font-size:12.5px; direction:ltr}
-.mess-icon{width:52px; height:52px; display:grid; place-items:center; border-radius:50%; background:rgba(4,28,38,.5); border:1px solid var(--line-2)}
+.mess-id{color:var(--ink-3); font-size:12.5px; direction:ltr; overflow-wrap:anywhere}
+/* نشان‌های پیام‌رسان — کاملاً داخلی (CSS + حروف HTML/SVG داخل فایل)؛ هیچ فایل خارجی‌ای برای لود شدن وجود ندارد که «بپرد» */
+.mess-icon{width:52px; height:52px; display:grid; place-items:center; border-radius:50%; font-family:'Lalezar','Vazirmatn',Tahoma,sans-serif; font-size:27px; line-height:1; color:#fff; border:1px solid rgba(255,255,255,.22)}
+.mess-icon svg{display:block}
+.mess-icon--tg{background:#2AABEE}
+.mess-icon--ble{background:#1DA5DB}
+.mess-icon--rubika{background:linear-gradient(135deg,#8E3FF5,#4A148C); font-size:26px}
 .phones-card{background:var(--card); border:1px solid var(--line-2); border-radius:var(--radius); padding:22px; max-width:960px; margin:14px auto 0}
 .phones-card h3{color:var(--gold-3); font-size:18px; margin:0 0 8px}
 .phone-row{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 14px; padding:11px 0; border-bottom:1px dashed var(--line-2); font-size:14px; color:var(--ink-2)}
 .phone-row:last-child{border-bottom:0}
-.phone-links{display:flex; gap:14px}
-.phone-row a{direction:ltr; color:var(--gold-3); font-weight:700; text-decoration:none; font-size:15px}
-.phone-row a:hover{color:var(--gold-2)}
+.phone-links{display:flex; gap:10px}
+.phone-row a{direction:ltr; color:var(--gold-3); font-weight:700; text-decoration:none; font-size:15px; padding:6px 12px; border-radius:10px; background:rgba(4,28,38,.55); border:1px solid var(--line-2); transition:border-color var(--dur), color var(--dur)}
+.phone-row a:hover{border-color:var(--gold); color:var(--gold-2)}
 .endowment{background:linear-gradient(180deg, rgba(217,175,92,.10), rgba(217,175,92,.03)); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(22px,4vw,36px); max-width:960px; margin:18px auto 0; text-align:center}
 .endowment h3{color:var(--gold-2); font-size:24px; margin:0 0 10px}
 .endowment > p{color:var(--ink-2); font-size:14.5px; margin:0 0 18px}
-.card-number{direction:ltr; font-size:clamp(21px,4.5vw,30px); font-weight:800; letter-spacing:.12em; color:var(--gold-3); background:rgba(4,28,38,.6); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 18px; margin:0 auto 8px; max-width:520px; user-select:all}
+.card-number{direction:ltr; font-size:clamp(17px,4.6vw,28px); font-weight:800; letter-spacing:.06em; color:var(--gold-3); background:rgba(4,28,38,.6); border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px 10px; margin:0 auto 8px; max-width:520px; user-select:all; white-space:nowrap; overflow-x:auto}
 .bank-line{color:var(--ink-3); font-size:13px; margin:0 0 18px}
 
 /* ================= فوتر ================= */
@@ -357,9 +382,9 @@ button{font-family:inherit}
 
     <div class="show-grid">
       <div class="stage" id="stage">
-        <video id="teaser" src="nairika-teaser.mp4" preload="none" controls playsinline></video>
+        <video id="teaser" src="nairika-teaser.mp4" preload="none" playsinline></video>
         <button class="stage-cover" id="stage-cover" aria-label="پخش تیزر نمایش نائیریکا">
-          <img src="nairika-frame-1.jpg" alt="قابی از تیزر نمایش نائیریکا" decoding="async">
+          <img src="nairika-frame-1.jpg" alt="قابی از تیزر نمایش نائیریکا" loading="lazy" decoding="async">
           <span class="play-btn" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </span>
@@ -417,7 +442,7 @@ button{font-family:inherit}
       <h2>گالری نائیریکا</h2>
       <p class="section-sub">تصاویر پشت صحنه، تمرین‌ها و اجراهای نمایش «نائیریکا».</p>
     </div>
-    <div class="gallery-grid cv-auto">
+    <div class="gallery-grid">
       <figure class="g-item"><img src="nairika-frame-1.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
       <figure class="g-item"><img src="nairika-frame-2.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
       <figure class="g-item"><img src="nairika-frame-3.jpg" alt="تصویری از تمرین‌ها و اجراهای نمایش نائیریکا" loading="lazy" decoding="async"></figure>
@@ -488,7 +513,7 @@ button{font-family:inherit}
           </div>
           <div class="field">
             <label for="f-phone">شماره موبایل</label>
-            <input class="ltr" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx">
+            <input class="ltr" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" spellcheck="false" placeholder="09xxxxxxxxx">
           </div>
           <div class="field">
             <label for="f-session">سانس اجرا</label>
@@ -515,7 +540,7 @@ button{font-family:inherit}
           </div>
           <button class="btn btn-gold btn-block" id="reserve-submit" type="submit">ثبت رزرو رایگان</button>
           <p class="form-status" id="reserve-status" role="status" aria-live="polite"></p>
-          <p class="form-hint">هر نفر حداکثر تا ۱۰ صندلی می‌تواند رزرو کند. کد رزرو را نگه دارید؛ هنگام ورود به تالار و برای استعلام لازم می‌شود.</p>
+          <p class="form-hint">هر نفر حداکثر تا ۱۰ صندلی می‌تواند رزرو کند؛ برای گروه‌های بزرگ‌تر با شماره‌های هماهنگی تماس بگیرید. کد رزرو را نگه دارید؛ هنگام ورود به تالار و برای استعلام لازم می‌شود.</p>
         </form>
 
         <div id="reserve-success" class="result" hidden aria-live="polite">
@@ -545,7 +570,7 @@ button{font-family:inherit}
         <form id="lookup-form" novalidate>
           <div class="field">
             <label for="l-phone">شماره موبایل</label>
-            <input class="ltr" id="l-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx">
+            <input class="ltr" id="l-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" spellcheck="false" placeholder="09xxxxxxxxx">
           </div>
           <button type="submit" class="btn btn-ghost btn-block">استعلام رزرو</button>
           <p class="form-status" id="lookup-status" role="status" aria-live="polite"></p>
@@ -586,7 +611,7 @@ button{font-family:inherit}
         <p>از بخش «استعلام رزرو» با همان شمارهٔ موبایل، کد خود را دوباره ببینید؛ یا با شماره‌های هماهنگی تماس بگیرید.</p>
       </details>
       <details class="faq-item reveal">
-        <summary>سанс‌ها کجا برگزار می‌شود؟</summary>
+        <summary>سنس‌ها کجا برگزار می‌شود؟</summary>
         <p>در تالار شهر پردیس (فاز ۲، میدان امام خمینی، بوستان مشاهیر)؛ مسیر دقیق روی نقشه در بخش رزرو موجود است.</p>
       </details>
       <details class="faq-item reveal">
@@ -616,25 +641,21 @@ button{font-family:inherit}
 
     <div class="contact-grid">
       <a class="mess-card reveal" href="https://t.me/varesin" target="_blank" rel="noopener noreferrer">
-        <span class="mess-icon">
+        <span class="mess-icon mess-icon--tg" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.1 11.8l11-4.5c.5-.2 1 .1.8.8l-1.9 8.6c-.1.6-.5.7-1 .4l-2.6-1.9-1.3 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.1-2.7-.8c-.6-.2-.6-.6 0-.5z"/></svg>
         </span>
         <strong>تلگرام</strong>
-        <span>t.me/varesin</span>
+        <span class="mess-id">t.me/varesin</span>
       </a>
       <a class="mess-card reveal" href="https://ble.ir/5JaZrdyBZp" target="_blank" rel="noopener noreferrer">
-        <span class="mess-icon">
-          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DA5DB"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Vazirmatn, Tahoma, sans-serif">ب</text></svg>
-        </span>
+        <span class="mess-icon mess-icon--ble" aria-hidden="true">ب</span>
         <strong>بله</strong>
-        <span>ble.ir/5JaZrdyBZp</span>
+        <span class="mess-id">ble.ir/5JaZrdyBZp</span>
       </a>
       <a class="mess-card reveal" href="https://rubika.ir/varesin" target="_blank" rel="noopener noreferrer">
-        <span class="mess-icon">
-          <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><defs><linearGradient id="rkGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7B2FF2"/><stop offset="1" stop-color="#4A148C"/></linearGradient></defs><rect x="0" y="0" width="24" height="24" rx="6" fill="url(#rkGrad)"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Vazirmatn, Tahoma, sans-serif">R</text></svg>
-        </span>
+        <span class="mess-icon mess-icon--rubika" aria-hidden="true">R</span>
         <strong>روبیکا</strong>
-        <span>rubika.ir/varesin</span>
+        <span class="mess-id">rubika.ir/varesin</span>
       </a>
     </div>
 
@@ -697,7 +718,6 @@ var CFG = {
   CARD_NUMBER: '5022291599066980',
   TOTAL_SEATS: 300,
   MAX_PER_REQUEST: 10,
-  GALLERY_COUNT: 13,
   SESSIONS: {
     s28: { label: 'سانس اول — شنبه ۲۸ آذر ۱۴۰۵ (ساعت ۱۵)' },
     s29: { label: 'سانس دوم — یکشنبه ۲۹ آذر ۱۴۰۵ (ساعت ۱۵)' }
@@ -711,6 +731,13 @@ function enNum(s){
   return String(s)
     .replace(/[۰-۹]/g, function(d){ return String(FA.indexOf(d)); })
     .replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+}
+/* شماره‌های 98… و +98… و 9… را هم به شکل استاندارد 09… تبدیل می‌کند */
+function normalizePhone(v){
+  var s = enNum(v).replace(/[^0-9]/g, '');
+  if(s.length === 12 && s.slice(0, 2) === '98') s = '0' + s.slice(2);
+  else if(s.length === 10 && s.slice(0, 1) === '9') s = '0' + s;
+  return s;
 }
 function $(s, c){ return (c || document).querySelector(s); }
 function $$(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
@@ -755,6 +782,19 @@ if(stage && cover && video){
   });
 }
 
+/* ---------- درخواست JSON با تایم‌اوت (هرگز خطا پرت نمی‌کند؛ null برمی‌گرداند) ---------- */
+function fetchJSON(url, opts, timeout){
+  var ctl = ('AbortController' in window) ? new AbortController() : null;
+  var t = ctl ? setTimeout(function(){ ctl.abort(); }, timeout || 10000) : null;
+  var merged = {};
+  if(opts) for(var k in opts) merged[k] = opts[k];
+  if(ctl) merged.signal = ctl.signal;
+  return fetch(url, merged)
+    .then(function(r){ return r.json(); })
+    .catch(function(){ return null; })
+    .then(function(d){ if(t) clearTimeout(t); return d; });
+}
+
 /* ---------- ظرفیت (از گوگل‌شیت) ---------- */
 /* قرارداد: GET ?action=capacity → {ok:true,total:300,s28:رزروشده,s29:رزروشده} */
 var cap = { total: CFG.TOTAL_SEATS, s28: 0, s29: 0, loaded: false };
@@ -784,16 +824,6 @@ function renderCapacity(){
   }
 }
 
-function fetchJSON(url, opts, timeout){
-  var ctl = ('AbortController' in window) ? new AbortController() : null;
-  var t = ctl ? setTimeout(function(){ ctl.abort(); }, timeout || 10000) : null;
-  var merged = {};
-  if(opts) for(var k in opts) merged[k] = opts[k];
-  if(ctl) merged.signal = ctl.signal;
-  return fetch(url, merged).then(function(r){ return r.json(); }).catch(function(){ return null; })
-    .then(function(d){ if(t) clearTimeout(t); return d; });
-}
-
 function loadCapacity(){
   fetchJSON(CFG.FORM_ENDPOINT + '?action=capacity', { cache: 'no-store' }, 9000)
     .then(function(d){
@@ -810,64 +840,117 @@ renderCapacity();
 loadCapacity();
 setInterval(function(){ if(!document.hidden) loadCapacity(); }, 90000);
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) loadCapacity(); });
+window.addEventListener('online', loadCapacity);
 
 /* ---------- فرم رزرو ---------- */
-var form = $('#reserve-form'), status = $('#reserve-status'), submitBtn = $('#reserve-submit'), success = $('#reserve-success');
-var currentTicket = null;
+var form = $('#reserve-form'), resStatus = $('#reserve-status'), submitBtn = $('#reserve-submit'), success = $('#reserve-success');
+var submitting = false, dupArmed = false, currentTicket = null;
 
 function setStatus(msg, kind){
-  status.textContent = msg || '';
-  status.className = 'form-status' + (kind ? ' ' + kind : '');
+  resStatus.textContent = msg || '';
+  resStatus.className = 'form-status' + (kind ? ' ' + kind : '');
 }
-function normalizePhone(v){ return enNum(v).replace(/[^0-9]/g, ''); }
+
+function readForm(){
+  return {
+    name: ($('#f-name').value || '').trim(),
+    phone: normalizePhone($('#f-phone').value),
+    session: $('#f-session').value,
+    seats: Number($('#f-seats').value) || 0
+  };
+}
+
+function validate(v){
+  if(v.name.length < 3){ setStatus('لطفاً نام و نام خانوادگی را کامل وارد کنید.', 'err'); $('#f-name').focus(); return false; }
+  if(!/^09[0-9]{9}$/.test(v.phone)){ setStatus('شمارهٔ موبایل معتبر نیست؛ مثل: 09123456789', 'err'); $('#f-phone').focus(); return false; }
+  if(!v.session){ setStatus('لطفاً سانس اجرا را انتخاب کنید.', 'err'); $('#f-session').focus(); return false; }
+  if(v.seats < 1 || v.seats > CFG.MAX_PER_REQUEST){ setStatus('تعداد صندلی باید بین ۱ تا ' + faNum(CFG.MAX_PER_REQUEST) + ' باشد.', 'err'); return false; }
+  if(cap.loaded && remaining(v.session) < v.seats){
+    setStatus('ظرفیت باقی‌ماندهٔ این سانس (' + faNum(remaining(v.session)) + ' صندلی) برای این رزرو کافی نیست.', 'err');
+    return false;
+  }
+  return true;
+}
+
+/* استعلام بی‌صدا؛ هم برای جلوگیری از رزرو تکراری و هم برای استعلام کاربر */
+function lookupByPhone(phone){
+  var body = new URLSearchParams();
+  body.append('action', 'lookup');
+  body.append('phone', phone);
+  return fetchJSON(CFG.FORM_ENDPOINT, { method: 'POST', body: body }, 12000)
+    .then(function(d){
+      if(!d){
+        return fetchJSON(CFG.FORM_ENDPOINT + '?action=lookup&phone=' + encodeURIComponent(phone), { cache: 'no-store' }, 10000);
+      }
+      return d;
+    });
+}
+
+/* ثبت رزرو — فقط یک تلاش؛ تلاش دوبارهٔ خودکار حذف شد تا ردیف تکراری در شیت ثبت نشود.
+   اگر پاسخ گم شود، کاربر با استعلام بی‌صدا (روی کلیک بعدی) محافظت می‌شود. */
+function doReserve(v){
+  submitting = true;
+  submitBtn.disabled = true;
+  setStatus('در حال ثبت رزرو…', 'busy');
+
+  var body = new URLSearchParams();
+  body.append('action', 'reserve');
+  body.append('name', v.name);
+  body.append('phone', v.phone);
+  body.append('seats', String(v.seats));
+  body.append('session', v.session);
+
+  fetchJSON(CFG.FORM_ENDPOINT, { method: 'POST', body: body }, 15000).then(function(d){
+    submitting = false;
+    submitBtn.disabled = false;
+    if(d && d.ok && d.code){
+      dupArmed = false;
+      currentTicket = { code: d.code, name: v.name, phone: v.phone, seats: v.seats, session: v.session, sessionLabel: CFG.SESSIONS[v.session].label };
+      fillSuccess(currentTicket);
+      /* پشتیبان فرمسپری — بی‌صدا؛ اگر خطا داد رزرو خراب نمی‌شود */
+      fetch(CFG.NOTIFY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: currentTicket.code, name: currentTicket.name, phone: currentTicket.phone, seats: currentTicket.seats, session: currentTicket.sessionLabel })
+      }).catch(function(){});
+      if(cap.loaded){ cap[v.session] = (cap[v.session] || 0) + v.seats; renderCapacity(); }
+      loadCapacity();
+      setStatus('');
+    } else if(d && d.ok === false){
+      setStatus(d.error === 'FULL'
+        ? 'متأسفانه ظرفیت این سانس تکمیل شده است.'
+        : 'ثبت رزرو انجام نشد؛ لطفاً دوباره تلاش کنید.', 'err');
+    } else {
+      setStatus('ارتباط با سرور برقرار نشد. قبل از تلاش دوباره، از بخش «استعلام رزرو» چک کنید که رزرو ثبت نشده باشد تا ردیف تکراری ساخته نشود.', 'err');
+    }
+  });
+}
 
 if(form){
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var name = ($('#f-name').value || '').trim();
-    var phone = normalizePhone($('#f-phone').value);
-    var session = $('#f-session').value;
-    var seats = Number($('#f-seats').value) || 0;
+    if(submitting) return;
+    if(!navigator.onLine){ setStatus('اینترنت در دسترس نیست؛ اتصال را بررسی کنید و دوباره تلاش کنید.', 'err'); return; }
 
-    if(name.length < 3){ setStatus('لطفاً نام و نام خانوادگی را کامل وارد کنید.', 'err'); $('#f-name').focus(); return; }
-    if(!/^09[0-9]{9}$/.test(phone)){ setStatus('شمارهٔ موبایل معتبر نیست؛ مثل: 09123456789', 'err'); $('#f-phone').focus(); return; }
-    if(!session){ setStatus('لطفاً سانس اجرا را انتخاب کنید.', 'err'); $('#f-session').focus(); return; }
-    if(seats < 1 || seats > CFG.MAX_PER_REQUEST){ setStatus('تعداد صندلی باید بین ۱ تا ' + faNum(CFG.MAX_PER_REQUEST) + ' باشد.', 'err'); return; }
-    if(cap.loaded && remaining(session) < seats){
-      setStatus('ظرفیت باقی‌ماندهٔ این سانس (' + faNum(remaining(session)) + ' صندلی) برای این رزرو کافی نیست.', 'err');
-      return;
-    }
+    var v = readForm();
+    if(!validate(v)) return;
 
-    setStatus('در حال ثبت رزرو…', 'busy');
+    if(dupArmed){ doReserve(v); return; }
+
+    /* بررسی بی‌صدای رزرو تکراری؛ اگر تکراری بود، با کلیک دوم اجازهٔ ثبت داده می‌شود */
+    setStatus('در حال بررسی رزروهای قبلی…', 'busy');
     submitBtn.disabled = true;
-
-    var body = new URLSearchParams();
-    body.append('action', 'reserve');
-    body.append('name', name);
-    body.append('phone', phone);
-    body.append('seats', String(seats));
-    body.append('session', session);
-
-    fetchJSON(CFG.FORM_ENDPOINT, { method: 'POST', body: body }, 15000).then(function(d){
+    lookupByPhone(v.phone).then(function(d){
       submitBtn.disabled = false;
-      if(d && d.ok && d.code){
-        currentTicket = { code: d.code, name: name, phone: phone, seats: seats, session: session, sessionLabel: CFG.SESSIONS[session].label };
-        fillSuccess(currentTicket);
-        /* پشتیبان فرمسپری — بی‌صدا؛ اگر خطا داد رزرو خراب نمی‌شود */
-        fetch(CFG.NOTIFY_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code: currentTicket.code, name: currentTicket.name, phone: currentTicket.phone, seats: currentTicket.seats, session: currentTicket.sessionLabel })
-        }).catch(function(){});
-        if(cap.loaded){ cap[session] = (cap[session] || 0) + seats; renderCapacity(); }
-        loadCapacity();
-        setStatus('');
-      } else if(d && d.ok === false){
-        setStatus(d.error === 'FULL'
-          ? 'متأسفانه ظرفیت این سانس تکمیل شده است.'
-          : 'ثبت رزرو انجام نشد؛ لطفاً دوباره تلاش کنید.', 'err');
+      var dup = false;
+      if(d && d.ok && d.items){
+        dup = d.items.some(function(it){ return it.session === v.session; });
+      }
+      if(dup){
+        dupArmed = true;
+        setStatus('این شماره برای همین سانس رزرو دارد. اگر مطمئنید رزرو دیگری می‌خواهید، یک‌بار دیگر دکمهٔ «ثبت رزرو» را بزنید.', 'err');
       } else {
-        setStatus('ارتباط با سرور برقرار نشد؛ اینترنت خود را بررسی کنید و دوباره تلاش کنید.', 'err');
+        doReserve(v);
       }
     });
   });
@@ -888,6 +971,8 @@ $('#reserve-again').addEventListener('click', function(){
   success.hidden = true;
   form.hidden = false;
   form.reset();
+  dupArmed = false;
+  submitting = false;
   setStatus('');
   $('#f-name').focus();
 });
@@ -987,7 +1072,7 @@ if(lookupForm){
     body.append('phone', phone);
 
     fetchJSON(CFG.FORM_ENDPOINT, { method: 'POST', body: body }, 15000).then(function(d){
-      if(!d){ /* تلاش دوم با GET در نسخه‌های قدیمی‌تر اسکریپت */
+      if(!d){
         return fetchJSON(CFG.FORM_ENDPOINT + '?action=lookup&phone=' + encodeURIComponent(phone), { cache: 'no-store' }, 12000);
       }
       return d;
@@ -1018,11 +1103,9 @@ copyBtn.addEventListener('click', function(){
   var num = CFG.CARD_NUMBER, ok = false;
   function done(){
     copyLabel.textContent = ok ? 'کپی شد ✓' : 'کپی نشد؛ دستی کپی کنید';
-    copyBtn.classList.toggle('copied', ok);
     clearTimeout(copyTimer);
     copyTimer = setTimeout(function(){
       copyLabel.textContent = 'کپی شماره کارت';
-      copyBtn.classList.remove('copied');
     }, 2200);
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
